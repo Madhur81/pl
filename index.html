@@ -3,109 +3,1765 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PL Practical Programs</title>
+<title>PL Practicals - Simplified C++ Codes</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--text:#1c1f26;--muted:#5d6574;--line:#dde1e8;--accent:#2f5bea;--accent-t:#fff;--code-bg:#101524;--code-t:#e6e9f2;--ok:#1b8a4b}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c25;--text:#e8ebf2;--muted:#9aa3b5;--line:#2a3040;--accent:#6c8cff;--accent-t:#0f1218;--code-bg:#0a0d14;--code-t:#e6e9f2;--ok:#4cd08a}}
+:root{--bg:#f5f6fa;--card:#fff;--tx:#1d2330;--mut:#667085;--bd:#dfe3ec;--ac:#3b5bdb;--acx:#fff;--code:#101828;--codetx:#e6edf7}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#181c26;--tx:#e8ebf2;--mut:#98a2b3;--bd:#2a3040;--ac:#7c93ff;--acx:#10131a;--code:#0a0d13;--codetx:#dbe4f3}}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-header{padding:20px 16px 8px;max-width:900px;margin:0 auto}
-h1{font-size:1.4rem;margin:0 0 4px}
-.sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
-#search{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1rem}
-main{max-width:900px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.num{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);letter-spacing:.04em}
-.title{font-size:1.05rem;font-weight:650;margin:2px 0 4px}
-.meta{font-size:.8rem;color:var(--muted);word-break:break-all}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
-button.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:600}
-button:active{transform:scale(.97)}
-button.done{color:var(--ok);border-color:var(--ok)}
-pre{display:none;margin:12px 0 0;padding:12px;background:var(--code-bg);color:var(--code-t);border-radius:10px;overflow-x:auto;max-height:70vh;overflow-y:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4}
-.card.open pre{display:block}
-.empty{text-align:center;color:var(--muted);padding:30px 0;display:none}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}
+h1{margin:0 0 6px;font-size:1.6rem}
+header p{margin:0;color:var(--mut)}
+#search{margin:16px 0 0;width:100%;max-width:420px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:1rem}
+main{max-width:1100px;margin:auto;padding:16px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.no{font-size:.75rem;font-weight:700;color:var(--ac);letter-spacing:.05em;text-transform:uppercase}
+.card h2{margin:0;font-size:1.05rem}
+.card p{margin:0;color:var(--mut);font-size:.9rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.85rem;padding:8px 12px;border-radius:8px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+button.p{background:var(--ac);color:var(--acx)}
+button:hover{opacity:.85}
+pre{display:none;margin:0;background:var(--code);color:var(--codetx);padding:12px;border-radius:10px;font-size:.78rem;line-height:1.45;max-height:420px;overflow:auto;white-space:pre}
+pre.open{display:block}
 </style>
 </head>
 <body>
 <header>
-<h1>PL Practical Programs</h1>
-<p class="sub">17 programs. Each file has the code, then the algorithm, then the explanation.</p>
-<input id="search" type="search" placeholder="Search practical or topic...">
+<h1>PL Practicals - Simplified C++ Codes</h1>
+<p>One card per practical. Each code ends with its Algorithm and Explanation.</p>
+<input id="search" type="search" placeholder="Search practical...">
 </header>
-<main id="list"></main>
-<p class="empty" id="empty">No practical found.</p>
-<script id="data" type="application/json">[{"num": "1a", "title": "Customer Record Management", "file": "Practical_1a_Customer_Record_Management", "code": "// Practical 1a: Customer record management (Insert / Display / Update / Delete)\n#include \u003ciostream\u003e\nusing namespace std;\n\nstruct Customer {\n    int id;\n    string name, email, aadhar, mobile;\n};\n\nCustomer c[100];\nint n = 0;\n\nvoid readCustomer(Customer \u0026x) {\n    cout \u003c\u003c \"Enter id: \";      cin \u003e\u003e x.id;\n    cout \u003c\u003c \"Enter name: \";    cin \u003e\u003e x.name;\n    cout \u003c\u003c \"Enter email: \";   cin \u003e\u003e x.email;\n    cout \u003c\u003c \"Enter aadhar no: \"; cin \u003e\u003e x.aadhar;\n    cout \u003c\u003c \"Enter mobile no: \"; cin \u003e\u003e x.mobile;\n}\n\nvoid show(Customer \u0026x) {\n    cout \u003c\u003c \"\\nId: \" \u003c\u003c x.id \u003c\u003c \"\\nName: \" \u003c\u003c x.name \u003c\u003c \"\\nEmail: \" \u003c\u003c x.email\n         \u003c\u003c \"\\nAadhar: \" \u003c\u003c x.aadhar \u003c\u003c \"\\nMobile: \" \u003c\u003c x.mobile \u003c\u003c endl;\n}\n\nint findById(int id) {\n    for (int i = 0; i \u003c n; i++)\n        if (c[i].id == id) return i;\n    return -1;\n}\n\nvoid update() {\n    int id, ch;\n    cout \u003c\u003c \"Enter customer id to update: \";\n    cin \u003e\u003e id;\n    int i = findById(id);\n    if (i == -1) { cout \u003c\u003c \"Customer not found\\n\"; return; }\n    do {\n        cout \u003c\u003c \"\\n1.Id 2.Name 3.Email 4.Aadhar 5.Mobile 6.Done\\nWhat to update: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) { cout \u003c\u003c \"New id: \";     cin \u003e\u003e c[i].id; }\n        if (ch == 2) { cout \u003c\u003c \"New name: \";    cin \u003e\u003e c[i].name; }\n        if (ch == 3) { cout \u003c\u003c \"New email: \";   cin \u003e\u003e c[i].email; }\n        if (ch == 4) { cout \u003c\u003c \"New aadhar: \";  cin \u003e\u003e c[i].aadhar; }\n        if (ch == 5) { cout \u003c\u003c \"New mobile: \";  cin \u003e\u003e c[i].mobile; }\n    } while (ch != 6);\n}\n\nvoid del() {\n    int id;\n    cout \u003c\u003c \"Enter customer id to delete: \";\n    cin \u003e\u003e id;\n    int i = findById(id);\n    if (i == -1) { cout \u003c\u003c \"Customer not found\\n\"; return; }\n    for (int j = i; j \u003c n - 1; j++) c[j] = c[j + 1];   // shift left\n    n--;\n    cout \u003c\u003c \"Deleted\\n\";\n}\n\nint main() {\n    int ch, t;\n    cout \u003c\u003c \"Enter number of customers: \";\n    cin \u003e\u003e n;\n    for (int i = 0; i \u003c n; i++) readCustomer(c[i]);\n\n    do {\n        cout \u003c\u003c \"\\n1.Insert 2.Display 3.Update 4.Delete 5.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) {\n            cout \u003c\u003c \"How many to insert: \";\n            cin \u003e\u003e t;\n            for (int i = 0; i \u003c t; i++) readCustomer(c[n++]);\n        }\n        else if (ch == 2) for (int i = 0; i \u003c n; i++) show(c[i]);\n        else if (ch == 3) update();\n        else if (ch == 4) del();\n    } while (ch != 5);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\n1. Start.\n2. Read the number of customers n and store the details (id, name, email, aadhar, mobile) of each one in an array of structures.\n3. Show a menu: 1.Insert 2.Display 3.Update 4.Delete 5.Exit and read the choice.\n4. INSERT: read t, then read details of t new customers and store them from position n onwards; n = n + t.\n5. DISPLAY: for i = 0 to n-1 print the details of customer i.\n6. UPDATE: read the customer id; search the array for that id.\n   If found, show the sub-menu (id/name/email/aadhar/mobile), read the new value and store it. If not found, print \"not found\".\n7. DELETE: read the customer id; search for it.\n   If found, shift every later record one place to the left (c[j] = c[j+1]) and do n = n - 1.\n8. Repeat from step 3 until the choice is 5.\n9. Stop.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It is a small database of customers. You can add, show, change and remove customer records from a menu.\n\nHOW IT WORKS:\n- struct Customer groups the five fields of one customer. c[100] is the array holding all customers and n is how many are stored.\n- findById() does a linear search and returns the index of the customer, or -1 if absent. Update and delete both use it.\n- update() asks which field to change and overwrites only that field.\n- del() removes a record by moving all the following records one step left, which closes the gap, then reduces n.\n- main() reads the first n customers and then runs a do-while menu loop until the user chooses 5 (Exit).\nTime: search is O(n), insert is O(1) per record, delete is O(n) because of shifting.\n*/\n"}, {"num": "1b", "title": "Book Store Transactions", "file": "Practical_1b_Book_Store_Transactions", "code": "// Practical 1b: Book store transaction management (Display / Update / Delete / Insert)\n#include \u003ciostream\u003e\nusing namespace std;\n\nstruct Transaction {\n    int id;\n    string customer, book, author, date;\n    int price;\n};\n\nTransaction t[100];\nint n = 0;\n\nvoid readTransaction(Transaction \u0026x) {\n    cout \u003c\u003c \"Enter customer name: \"; cin \u003e\u003e x.customer;\n    cout \u003c\u003c \"Enter book name: \";     cin \u003e\u003e x.book;\n    cout \u003c\u003c \"Enter author name: \";   cin \u003e\u003e x.author;\n    cout \u003c\u003c \"Enter price: \";         cin \u003e\u003e x.price;\n    cout \u003c\u003c \"Enter date: \";          cin \u003e\u003e x.date;\n}\n\nvoid show(Transaction \u0026x) {\n    cout \u003c\u003c \"\\nTransaction ID: \" \u003c\u003c x.id \u003c\u003c \"\\nCustomer: \" \u003c\u003c x.customer\n         \u003c\u003c \"\\nBook: \" \u003c\u003c x.book \u003c\u003c \"\\nAuthor: \" \u003c\u003c x.author\n         \u003c\u003c \"\\nPrice: \" \u003c\u003c x.price \u003c\u003c \"\\nDate: \" \u003c\u003c x.date \u003c\u003c endl;\n}\n\nvoid update() {\n    int id, ch;\n    cout \u003c\u003c \"Enter transaction ID to update: \";\n    cin \u003e\u003e id;\n    if (id \u003c 0 || id \u003e= n) { cout \u003c\u003c \"Wrong ID\\n\"; return; }\n    cout \u003c\u003c \"1.Customer 2.Book 3.Author 4.Price 5.Date\\nWhat to update: \";\n    cin \u003e\u003e ch;\n    Transaction \u0026x = t[id];\n    if (ch == 1) { cout \u003c\u003c \"New customer: \"; cin \u003e\u003e x.customer; }\n    else if (ch == 2) { cout \u003c\u003c \"New book: \";     cin \u003e\u003e x.book; }\n    else if (ch == 3) { cout \u003c\u003c \"New author: \";   cin \u003e\u003e x.author; }\n    else if (ch == 4) { cout \u003c\u003c \"New price: \";    cin \u003e\u003e x.price; }\n    else if (ch == 5) { cout \u003c\u003c \"New date: \";     cin \u003e\u003e x.date; }\n    else { cout \u003c\u003c \"Wrong choice\\n\"; return; }\n    show(x);\n}\n\nvoid del() {\n    int id;\n    cout \u003c\u003c \"Enter transaction ID to delete: \";\n    cin \u003e\u003e id;\n    if (id \u003c 0 || id \u003e= n) { cout \u003c\u003c \"Wrong ID\\n\"; return; }\n    for (int i = id; i \u003c n - 1; i++) {\n        t[i] = t[i + 1];\n        t[i].id = i;            // keep ids in order\n    }\n    n--;\n    cout \u003c\u003c \"Deleted\\n\";\n}\n\nint main() {\n    int ch;\n    cout \u003c\u003c \"Enter number of transactions: \";\n    cin \u003e\u003e n;\n    for (int i = 0; i \u003c n; i++) {\n        t[i].id = i;\n        readTransaction(t[i]);\n    }\n\n    do {\n        cout \u003c\u003c \"\\n1.Display 2.Update 3.Delete 4.Insert 5.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) for (int i = 0; i \u003c n; i++) show(t[i]);\n        else if (ch == 2) update();\n        else if (ch == 3) del();\n        else if (ch == 4) { t[n].id = n; readTransaction(t[n]); n++; }\n    } while (ch != 5);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\n1. Start.\n2. Read the number of transactions n. For each transaction set id = i and read customer name, book name, author, price, date.\n3. Show a menu: 1.Display 2.Update 3.Delete 4.Insert 5.Exit.\n4. DISPLAY: print all n transactions.\n5. UPDATE: read the transaction id. If id is not between 0 and n-1 print \"Wrong ID\".\n   Otherwise ask which field to change (customer/book/author/price/date), read the new value, store it and print the record.\n6. DELETE: read the id (check it is valid). Shift every record after it one place left and re-number their ids. n = n - 1.\n7. INSERT: set t[n].id = n, read the details of the new transaction, n = n + 1.\n8. Repeat from step 3 until the choice is 5.\n9. Stop.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It records the book purchases of a book store (who bought which book, author, price, date) and lets you view, edit, delete and add transactions.\n\nHOW IT WORKS:\n- struct Transaction holds one purchase. The array t[] holds all of them and n is the count.\n- The id of a transaction is simply its position in the array (0, 1, 2, ...), so update and delete can go straight to t[id] without searching.\n- del() shifts records left, and also fixes the id of every shifted record so ids stay equal to the positions.\n- insert adds the new record at the end, at index n, and increases n.\n- The menu runs in a do-while loop until 5 is entered.\n*/\n"}, {"num": "2a", "title": "Sparse Matrix Operations", "file": "Practical_2a_Sparse_Matrix_Operations", "code": "// Practical 2a: Sparse matrix (triplet form) - Add, Simple Transpose, Fast Transpose, Multiply\n#include \u003ciostream\u003e\nusing namespace std;\n\nconst int MAX = 100;\n\nclass Sparse {\npublic:\n    int t[MAX][3];      // t[0] = {rows, cols, non-zero count}; t[1..] = {row, col, value}\n\n    void read() {\n        int r, c, x, k = 0;\n        cout \u003c\u003c \"Enter rows and columns: \";\n        cin \u003e\u003e r \u003e\u003e c;\n        cout \u003c\u003c \"Enter \" \u003c\u003c r * c \u003c\u003c \" elements:\\n\";\n        for (int i = 0; i \u003c r; i++)\n            for (int j = 0; j \u003c c; j++) {\n                cin \u003e\u003e x;\n                if (x != 0) {\n                    k++;\n                    t[k][0] = i; t[k][1] = j; t[k][2] = x;\n                }\n            }\n        t[0][0] = r; t[0][1] = c; t[0][2] = k;\n    }\n\n    void display() {\n        cout \u003c\u003c \"Row\\tCol\\tValue\\n\";\n        for (int i = 0; i \u003c= t[0][2]; i++)\n            cout \u003c\u003c t[i][0] \u003c\u003c \"\\t\" \u003c\u003c t[i][1] \u003c\u003c \"\\t\" \u003c\u003c t[i][2] \u003c\u003c endl;\n    }\n\n    // Simple transpose: go column by column\n    Sparse simpleTranspose() {\n        Sparse r;\n        r.t[0][0] = t[0][1]; r.t[0][1] = t[0][0]; r.t[0][2] = t[0][2];\n        int k = 1;\n        for (int col = 0; col \u003c t[0][1]; col++)\n            for (int i = 1; i \u003c= t[0][2]; i++)\n                if (t[i][1] == col) {\n                    r.t[k][0] = t[i][1];\n                    r.t[k][1] = t[i][0];\n                    r.t[k][2] = t[i][2];\n                    k++;\n                }\n        return r;\n    }\n\n    // Fast transpose: count elements per column, find start positions\n    Sparse fastTranspose() {\n        Sparse r;\n        int cols = t[0][1], nz = t[0][2];\n        int count[MAX] = {0}, pos[MAX] = {0};\n        r.t[0][0] = cols; r.t[0][1] = t[0][0]; r.t[0][2] = nz;\n        for (int i = 1; i \u003c= nz; i++) count[t[i][1]]++;\n        pos[0] = 1;\n        for (int i = 1; i \u003c cols; i++) pos[i] = pos[i - 1] + count[i - 1];\n        for (int i = 1; i \u003c= nz; i++) {\n            int p = pos[t[i][1]]++;\n            r.t[p][0] = t[i][1];\n            r.t[p][1] = t[i][0];\n            r.t[p][2] = t[i][2];\n        }\n        return r;\n    }\n\n    Sparse add(Sparse \u0026b) {\n        Sparse r;\n        int cols = t[0][1];\n        int i = 1, j = 1, k = 0;\n        while (i \u003c= t[0][2] \u0026\u0026 j \u003c= b.t[0][2]) {\n            int p = t[i][0] * cols + t[i][1];           // position of element in A\n            int q = b.t[j][0] * cols + b.t[j][1];       // position of element in B\n            k++;\n            if (p == q) {\n                r.t[k][0] = t[i][0]; r.t[k][1] = t[i][1];\n                r.t[k][2] = t[i][2] + b.t[j][2];\n                i++; j++;\n            } else if (p \u003c q) {\n                r.t[k][0] = t[i][0]; r.t[k][1] = t[i][1]; r.t[k][2] = t[i][2];\n                i++;\n            } else {\n                r.t[k][0] = b.t[j][0]; r.t[k][1] = b.t[j][1]; r.t[k][2] = b.t[j][2];\n                j++;\n            }\n        }\n        while (i \u003c= t[0][2]) { k++; for (int x = 0; x \u003c 3; x++) r.t[k][x] = t[i][x]; i++; }\n        while (j \u003c= b.t[0][2]) { k++; for (int x = 0; x \u003c 3; x++) r.t[k][x] = b.t[j][x]; j++; }\n        r.t[0][0] = t[0][0]; r.t[0][1] = cols; r.t[0][2] = k;\n        return r;\n    }\n\n    Sparse multiply(Sparse \u0026b) {\n        Sparse r;\n        int res[MAX][MAX] = {0};\n        for (int i = 1; i \u003c= t[0][2]; i++)\n            for (int j = 1; j \u003c= b.t[0][2]; j++)\n                if (t[i][1] == b.t[j][0])               // col of A == row of B\n                    res[t[i][0]][b.t[j][1]] += t[i][2] * b.t[j][2];\n        int k = 0;\n        for (int i = 0; i \u003c t[0][0]; i++)\n            for (int j = 0; j \u003c b.t[0][1]; j++)\n                if (res[i][j] != 0) {\n                    k++;\n                    r.t[k][0] = i; r.t[k][1] = j; r.t[k][2] = res[i][j];\n                }\n        r.t[0][0] = t[0][0]; r.t[0][1] = b.t[0][1]; r.t[0][2] = k;\n        return r;\n    }\n};\n\nint main() {\n    Sparse a, b, r;\n    cout \u003c\u003c \"First matrix:\\n\";  a.read();\n    cout \u003c\u003c \"Second matrix:\\n\"; b.read();\n    cout \u003c\u003c \"\\nMatrix 1 (sparse form):\\n\"; a.display();\n    cout \u003c\u003c \"\\nMatrix 2 (sparse form):\\n\"; b.display();\n\n    int ch;\n    cout \u003c\u003c \"\\n1.Addition 2.Simple Transpose 3.Multiplication 4.Fast Transpose\\nChoice: \";\n    cin \u003e\u003e ch;\n    switch (ch) {\n        case 1:\n            if (a.t[0][0] != b.t[0][0] || a.t[0][1] != b.t[0][1])\n                cout \u003c\u003c \"Addition not possible\\n\";\n            else { r = a.add(b); cout \u003c\u003c \"\\nSum:\\n\"; r.display(); }\n            break;\n        case 2:\n            cout \u003c\u003c \"\\nTranspose of matrix 1:\\n\"; a.simpleTranspose().display();\n            cout \u003c\u003c \"\\nTranspose of matrix 2:\\n\"; b.simpleTranspose().display();\n            break;\n        case 3:\n            if (a.t[0][1] != b.t[0][0])\n                cout \u003c\u003c \"Multiplication not possible\\n\";\n            else { r = a.multiply(b); cout \u003c\u003c \"\\nProduct:\\n\"; r.display(); }\n            break;\n        case 4:\n            cout \u003c\u003c \"\\nFast transpose of matrix 1:\\n\"; a.fastTranspose().display();\n            cout \u003c\u003c \"\\nFast transpose of matrix 2:\\n\"; b.fastTranspose().display();\n            break;\n        default:\n            cout \u003c\u003c \"Invalid choice\\n\";\n    }\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\nSparse matrix is stored in triplet form: row 0 = (total rows, total columns, number of non-zero elements); every next row = (row, column, value).\n\nREAD (convert to triplet):\n1. Read rows r and columns c. Set k = 0.\n2. For every element x of the matrix: if x != 0, then k++ and store (i, j, x) in row k.\n3. Store (r, c, k) in row 0.\n\nSIMPLE TRANSPOSE:\n1. Row 0 of result = (cols, rows, count).\n2. For col = 0 to cols-1: scan all triplets; whenever the column of a triplet equals col, copy it to the next result row with row and column swapped.\n\nFAST TRANSPOSE:\n1. Count[j] = number of non-zero elements in column j.\n2. pos[0] = 1; pos[j] = pos[j-1] + count[j-1]  (starting place of column j in the result).\n3. For each triplet in order: p = pos[its column]; put (column, row, value) at result row p; pos[column]++.\n\nADDITION (both matrices must have the same size):\n1. Take i, j at the first triplet of A and B.\n2. Compare the positions (row*cols+col) of A[i] and B[j].\n   Equal -\u003e add values, i++, j++. A smaller -\u003e copy A[i], i++. B smaller -\u003e copy B[j], j++.\n3. Copy the remaining triplets of whichever matrix is left. Set the count in row 0.\n\nMULTIPLICATION (columns of A must equal rows of B):\n1. For every triplet of A and every triplet of B: if column of A == row of B, add (valueA * valueB) to result[rowA][colB].\n2. Convert the result to triplet form (row by row, store non-zero values).\n\n==================== EXPLANATION ====================\nWHAT IT DOES: A sparse matrix has mostly zeros, so storing only the non-zero elements saves memory. This program reads two matrices, converts them to triplet form and performs the operation you choose: addition, simple transpose, fast transpose or multiplication.\n\nHOW IT WORKS:\n- class Sparse has one array t[][3] for the triplet form. read() builds it, display() prints it.\n- simpleTranspose() takes one column at a time and so needs two loops: O(columns x non-zeros).\n- fastTranspose() first counts the elements in each column and then places every element directly at its final position, so it is O(columns + non-zeros), which is faster.\n- add() works like merging two sorted lists, because the triplets are already in row-major order.\n- multiply() checks every pair of non-zero elements and adds the product into the right result cell.\n- main() reads both matrices, prints them in sparse form and runs the chosen operation. Invalid sizes print \"not possible\".\n*/\n"}, {"num": "2b", "title": "Sparse Matrix Menu Driven", "file": "Practical_2b_Sparse_Matrix_Menu_Driven", "code": "// Practical 2b: Sparse matrix (triplet form) - menu driven: Transpose, Fast Transpose, Add, Multiply\n#include \u003ciostream\u003e\nusing namespace std;\n\nconst int MAX = 100;\n\nclass Sparse {\npublic:\n    int t[MAX][3];      // t[0] = {rows, cols, non-zero count}; t[1..] = {row, col, value}\n\n    void read() {\n        int r, c, x, k = 0;\n        cout \u003c\u003c \"Enter rows and columns: \";\n        cin \u003e\u003e r \u003e\u003e c;\n        cout \u003c\u003c \"Enter \" \u003c\u003c r * c \u003c\u003c \" elements:\\n\";\n        for (int i = 0; i \u003c r; i++)\n            for (int j = 0; j \u003c c; j++) {\n                cin \u003e\u003e x;\n                if (x != 0) {\n                    k++;\n                    t[k][0] = i; t[k][1] = j; t[k][2] = x;\n                }\n            }\n        t[0][0] = r; t[0][1] = c; t[0][2] = k;\n    }\n\n    void display() {\n        cout \u003c\u003c \"Row\\tCol\\tValue\\n\";\n        for (int i = 0; i \u003c= t[0][2]; i++)\n            cout \u003c\u003c t[i][0] \u003c\u003c \"\\t\" \u003c\u003c t[i][1] \u003c\u003c \"\\t\" \u003c\u003c t[i][2] \u003c\u003c endl;\n    }\n\n    // Simple transpose: go column by column\n    Sparse simpleTranspose() {\n        Sparse r;\n        r.t[0][0] = t[0][1]; r.t[0][1] = t[0][0]; r.t[0][2] = t[0][2];\n        int k = 1;\n        for (int col = 0; col \u003c t[0][1]; col++)\n            for (int i = 1; i \u003c= t[0][2]; i++)\n                if (t[i][1] == col) {\n                    r.t[k][0] = t[i][1];\n                    r.t[k][1] = t[i][0];\n                    r.t[k][2] = t[i][2];\n                    k++;\n                }\n        return r;\n    }\n\n    // Fast transpose: count elements per column, find start positions\n    Sparse fastTranspose() {\n        Sparse r;\n        int cols = t[0][1], nz = t[0][2];\n        int count[MAX] = {0}, pos[MAX] = {0};\n        r.t[0][0] = cols; r.t[0][1] = t[0][0]; r.t[0][2] = nz;\n        for (int i = 1; i \u003c= nz; i++) count[t[i][1]]++;\n        pos[0] = 1;\n        for (int i = 1; i \u003c cols; i++) pos[i] = pos[i - 1] + count[i - 1];\n        for (int i = 1; i \u003c= nz; i++) {\n            int p = pos[t[i][1]]++;\n            r.t[p][0] = t[i][1];\n            r.t[p][1] = t[i][0];\n            r.t[p][2] = t[i][2];\n        }\n        return r;\n    }\n\n    Sparse add(Sparse \u0026b) {\n        Sparse r;\n        int cols = t[0][1];\n        int i = 1, j = 1, k = 0;\n        while (i \u003c= t[0][2] \u0026\u0026 j \u003c= b.t[0][2]) {\n            int p = t[i][0] * cols + t[i][1];           // position of element in A\n            int q = b.t[j][0] * cols + b.t[j][1];       // position of element in B\n            k++;\n            if (p == q) {\n                r.t[k][0] = t[i][0]; r.t[k][1] = t[i][1];\n                r.t[k][2] = t[i][2] + b.t[j][2];\n                i++; j++;\n            } else if (p \u003c q) {\n                r.t[k][0] = t[i][0]; r.t[k][1] = t[i][1]; r.t[k][2] = t[i][2];\n                i++;\n            } else {\n                r.t[k][0] = b.t[j][0]; r.t[k][1] = b.t[j][1]; r.t[k][2] = b.t[j][2];\n                j++;\n            }\n        }\n        while (i \u003c= t[0][2]) { k++; for (int x = 0; x \u003c 3; x++) r.t[k][x] = t[i][x]; i++; }\n        while (j \u003c= b.t[0][2]) { k++; for (int x = 0; x \u003c 3; x++) r.t[k][x] = b.t[j][x]; j++; }\n        r.t[0][0] = t[0][0]; r.t[0][1] = cols; r.t[0][2] = k;\n        return r;\n    }\n\n    Sparse multiply(Sparse \u0026b) {\n        Sparse r;\n        int res[MAX][MAX] = {0};\n        for (int i = 1; i \u003c= t[0][2]; i++)\n            for (int j = 1; j \u003c= b.t[0][2]; j++)\n                if (t[i][1] == b.t[j][0])               // col of A == row of B\n                    res[t[i][0]][b.t[j][1]] += t[i][2] * b.t[j][2];\n        int k = 0;\n        for (int i = 0; i \u003c t[0][0]; i++)\n            for (int j = 0; j \u003c b.t[0][1]; j++)\n                if (res[i][j] != 0) {\n                    k++;\n                    r.t[k][0] = i; r.t[k][1] = j; r.t[k][2] = res[i][j];\n                }\n        r.t[0][0] = t[0][0]; r.t[0][1] = b.t[0][1]; r.t[0][2] = k;\n        return r;\n    }\n};\n\nint main() {\n    Sparse a, b;\n    cout \u003c\u003c \"Enter matrix A:\\n\";\n    a.read();\n    cout \u003c\u003c \"\\nMatrix A (sparse form):\\n\";\n    a.display();\n\n    int ch;\n    do {\n        cout \u003c\u003c \"\\n1.Simple Transpose 2.Fast Transpose 3.Add 4.Multiply 5.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) { cout \u003c\u003c \"Transpose:\\n\"; a.simpleTranspose().display(); }\n        else if (ch == 2) { cout \u003c\u003c \"Fast transpose:\\n\"; a.fastTranspose().display(); }\n        else if (ch == 3 || ch == 4) {\n            cout \u003c\u003c \"Enter matrix B:\\n\";\n            b.read();\n            if (ch == 3) {\n                if (a.t[0][0] != b.t[0][0] || a.t[0][1] != b.t[0][1])\n                    cout \u003c\u003c \"Matrices cannot be added\\n\";\n                else { cout \u003c\u003c \"Sum:\\n\"; a.add(b).display(); }\n            } else {\n                if (a.t[0][1] != b.t[0][0])\n                    cout \u003c\u003c \"Matrices cannot be multiplied\\n\";\n                else { cout \u003c\u003c \"Product:\\n\"; a.multiply(b).display(); }\n            }\n        }\n    } while (ch != 5);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\nSparse matrix is stored in triplet form: row 0 = (total rows, total columns, number of non-zero elements); every next row = (row, column, value).\n\nREAD (convert to triplet):\n1. Read rows r and columns c. Set k = 0.\n2. For every element x of the matrix: if x != 0, then k++ and store (i, j, x) in row k.\n3. Store (r, c, k) in row 0.\n\nSIMPLE TRANSPOSE:\n1. Row 0 of result = (cols, rows, count).\n2. For col = 0 to cols-1: scan all triplets; whenever the column of a triplet equals col, copy it to the next result row with row and column swapped.\n\nFAST TRANSPOSE:\n1. Count[j] = number of non-zero elements in column j.\n2. pos[0] = 1; pos[j] = pos[j-1] + count[j-1]  (starting place of column j in the result).\n3. For each triplet in order: p = pos[its column]; put (column, row, value) at result row p; pos[column]++.\n\nADDITION (both matrices must have the same size):\n1. Take i, j at the first triplet of A and B.\n2. Compare the positions (row*cols+col) of A[i] and B[j].\n   Equal -\u003e add values, i++, j++. A smaller -\u003e copy A[i], i++. B smaller -\u003e copy B[j], j++.\n3. Copy the remaining triplets of whichever matrix is left. Set the count in row 0.\n\nMULTIPLICATION (columns of A must equal rows of B):\n1. For every triplet of A and every triplet of B: if column of A == row of B, add (valueA * valueB) to result[rowA][colB].\n2. Convert the result to triplet form (row by row, store non-zero values).\n\n==================== EXPLANATION ====================\nWHAT IT DOES: A sparse matrix has mostly zeros, so storing only the non-zero elements saves memory. This version reads matrix A once and then shows a repeating menu (transpose, fast transpose, add, multiply, exit). For add and multiply it asks for the second matrix B at that moment.\n\nHOW IT WORKS:\n- class Sparse has one array t[][3] for the triplet form. read() builds it, display() prints it.\n- simpleTranspose() takes one column at a time and so needs two loops: O(columns x non-zeros).\n- fastTranspose() first counts the elements in each column and then places every element directly at its final position, so it is O(columns + non-zeros), which is faster.\n- add() works like merging two sorted lists, because the triplets are already in row-major order.\n- multiply() checks every pair of non-zero elements and adds the product into the right result cell.\n- main() reads A, converts it to triplet form and loops on the menu until 5 is chosen. The class and algorithms are the same as in Practical 2a; only main() differs.\n*/\n"}, {"num": "3a", "title": "Placement Info Linked List", "file": "Practical_3a_Placement_Info_Linked_List", "code": "// Practical 3a: Placement information of students (placed or not)\n// Singly linked list: Create, Display, Insert, Reverse, Search, Update, Sort, Delete\n#include \u003ciostream\u003e\nusing namespace std;\n\nstruct Student {\n    int roll;\n    string name;\n    long long prn;\n    int placed;\n};\n\nstruct Node {\n    Student d;\n    Node *next;\n};\n\nNode *head = NULL;\n\nNode *newNode() {\n    Node *p = new Node;\n    cout \u003c\u003c \"Enter roll no: \";  cin \u003e\u003e p-\u003ed.roll;\n    cout \u003c\u003c \"Enter name: \";     cin \u003e\u003e p-\u003ed.name;\n    cout \u003c\u003c \"Enter PRN: \";      cin \u003e\u003e p-\u003ed.prn;\n    cout \u003c\u003c \"Placed? (1 = yes, 0 = no): \";       cin \u003e\u003e p-\u003ed.placed;\n    p-\u003enext = NULL;\n    return p;\n}\n\nvoid show(Node *p) {\n    cout \u003c\u003c p-\u003ed.roll \u003c\u003c \"\\t\" \u003c\u003c p-\u003ed.name \u003c\u003c \"\\t\" \u003c\u003c p-\u003ed.prn \u003c\u003c \"\\t\" \u003c\u003c p-\u003ed.placed \u003c\u003c endl;\n}\n\nvoid display() {\n    if (head == NULL) { cout \u003c\u003c \"List is empty\\n\"; return; }\n    cout \u003c\u003c \"Roll\\tName\\tPRN\\tplaced\\n\";\n    for (Node *p = head; p != NULL; p = p-\u003enext) show(p);\n}\n\nNode *findRoll(int roll) {\n    Node *p = head;\n    while (p != NULL \u0026\u0026 p-\u003ed.roll != roll) p = p-\u003enext;\n    return p;\n}\n\nvoid create() {\n    char ch;\n    Node *last = head;\n    while (last != NULL \u0026\u0026 last-\u003enext != NULL) last = last-\u003enext;\n    do {\n        Node *p = newNode();\n        if (head == NULL) head = p; else last-\u003enext = p;\n        last = p;\n        cout \u003c\u003c \"Add more? (y/n): \";\n        cin \u003e\u003e ch;\n    } while (ch == 'y');\n}\n\nvoid insertNode() {\n    int ch, pos, roll;\n    do {\n        cout \u003c\u003c \"\\n1.Beginning 2.End 3.At position 4.After a roll no 5.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch \u003c 1 || ch \u003e 4) continue;\n\n        if (ch == 3) { cout \u003c\u003c \"Position: \"; cin \u003e\u003e pos; }\n        if (ch == 4) { cout \u003c\u003c \"Insert after roll no: \"; cin \u003e\u003e roll; }\n\n        Node *p = newNode();\n\n        if (ch == 1 || head == NULL || (ch == 3 \u0026\u0026 pos == 1)) {\n            p-\u003enext = head;\n            head = p;\n        }\n        else if (ch == 2) {\n            Node *t = head;\n            while (t-\u003enext != NULL) t = t-\u003enext;\n            t-\u003enext = p;\n        }\n        else if (ch == 3) {\n            Node *t = head;\n            for (int i = 1; i \u003c pos - 1 \u0026\u0026 t-\u003enext != NULL; i++) t = t-\u003enext;\n            p-\u003enext = t-\u003enext;\n            t-\u003enext = p;\n        }\n        else {\n            Node *t = findRoll(roll);\n            if (t == NULL) { cout \u003c\u003c \"Roll no not found\\n\"; delete p; continue; }\n            p-\u003enext = t-\u003enext;\n            t-\u003enext = p;\n        }\n        display();\n    } while (ch != 5);\n}\n\nvoid reverseList() {\n    Node *prev = NULL, *cur = head, *nxt;\n    while (cur != NULL) {\n        nxt = cur-\u003enext;\n        cur-\u003enext = prev;\n        prev = cur;\n        cur = nxt;\n    }\n    head = prev;\n    display();\n}\n\nvoid search() {\n    int roll;\n    cout \u003c\u003c \"Enter roll no to search: \";\n    cin \u003e\u003e roll;\n    Node *p = findRoll(roll);\n    if (p == NULL) cout \u003c\u003c \"Not found\\n\"; else { cout \u003c\u003c \"Found:\\n\"; show(p); }\n}\n\nvoid update() {\n    int roll, ch;\n    cout \u003c\u003c \"Enter roll no to update: \";\n    cin \u003e\u003e roll;\n    Node *p = findRoll(roll);\n    if (p == NULL) { cout \u003c\u003c \"Not found\\n\"; return; }\n    do {\n        cout \u003c\u003c \"\\n1.Roll no 2.Name 3.PRN 4.placed 5.Done\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) cin \u003e\u003e p-\u003ed.roll;\n        else if (ch == 2) cin \u003e\u003e p-\u003ed.name;\n        else if (ch == 3) cin \u003e\u003e p-\u003ed.prn;\n        else if (ch == 4) cin \u003e\u003e p-\u003ed.placed;\n    } while (ch != 5);\n    show(p);\n}\n\nvoid sortList() {                       // sort by roll no (swap the data, not the nodes)\n    for (Node *p = head; p != NULL; p = p-\u003enext)\n        for (Node *q = p-\u003enext; q != NULL; q = q-\u003enext)\n            if (p-\u003ed.roll \u003e q-\u003ed.roll) swap(p-\u003ed, q-\u003ed);\n    display();\n}\n\nvoid deleteNode() {\n    int ch, pos, roll;\n    do {\n        cout \u003c\u003c \"\\n1.First 2.Last 3.At position 4.By roll no 5.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch \u003c 1 || ch \u003e 4) continue;\n        if (head == NULL) { cout \u003c\u003c \"List is empty\\n\"; return; }\n\n        Node *prev = NULL, *cur = head;\n        if (ch == 2) {\n            while (cur-\u003enext != NULL) { prev = cur; cur = cur-\u003enext; }\n        }\n        else if (ch == 3) {\n            cout \u003c\u003c \"Position: \";\n            cin \u003e\u003e pos;\n            for (int i = 1; i \u003c pos \u0026\u0026 cur != NULL; i++) { prev = cur; cur = cur-\u003enext; }\n        }\n        else if (ch == 4) {\n            cout \u003c\u003c \"Roll no: \";\n            cin \u003e\u003e roll;\n            while (cur != NULL \u0026\u0026 cur-\u003ed.roll != roll) { prev = cur; cur = cur-\u003enext; }\n        }\n        if (cur == NULL) { cout \u003c\u003c \"Not found\\n\"; continue; }\n\n        if (prev == NULL) head = cur-\u003enext; else prev-\u003enext = cur-\u003enext;\n        delete cur;\n        display();\n    } while (ch != 5);\n}\n\nint main() {\n    int ch;\n    cout \u003c\u003c \"Enter student details:\\n\";\n    create();\n    do {\n        cout \u003c\u003c \"\\n1.Display 2.Insert 3.Reverse 4.Search 5.Update 6.Sort 7.Delete 8.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        switch (ch) {\n            case 1: display(); break;\n            case 2: insertNode(); break;\n            case 3: reverseList(); break;\n            case 4: search(); break;\n            case 5: update(); break;\n            case 6: sortList(); break;\n            case 7: deleteNode(); break;\n        }\n    } while (ch != 8);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\n1. Start.\n2. CREATE: read a student (roll no, name, PRN, placed status (1/0)). Make a new node, link it at the end of the list (head if the list is empty). Ask \"add more?\" and repeat while the answer is 'y'.\n3. Show the menu: 1.Display 2.Insert 3.Reverse 4.Search 5.Update 6.Sort 7.Delete 8.Exit.\n4. DISPLAY: start at head and print every node until NULL (print \"empty\" if head is NULL).\n5. INSERT:\n   a) Beginning: new-\u003enext = head; head = new.\n   b) End: go to the last node; last-\u003enext = new.\n   c) At position: go to the node before the position; new-\u003enext = p-\u003enext; p-\u003enext = new.\n   d) After a roll no: search the roll no; new-\u003enext = p-\u003enext; p-\u003enext = new.\n6. REVERSE: take prev = NULL, cur = head. Repeat until cur is NULL: nxt = cur-\u003enext; cur-\u003enext = prev; prev = cur; cur = nxt. Finally head = prev.\n7. SEARCH: read roll no; walk through the list comparing roll numbers; print the details if found, else \"not found\".\n8. UPDATE: search the roll no; if found, read which field to change and store the new value.\n9. SORT: for every node p, for every node q after it: if p.roll \u003e q.roll swap their data. (Result: ascending by roll no.)\n10. DELETE: find the node and the node before it (prev).\n   First: head = head-\u003enext. Last: prev-\u003enext = NULL. By position / by roll no: prev-\u003enext = cur-\u003enext. Then free the node.\n11. Repeat from step 3 until the choice is 8. Stop.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It keeps the placement records (placed or not) of students in a singly linked list and supports every standard linked-list operation from a menu.\n\nHOW IT WORKS:\n- struct Student stores one record. struct Node = one Student + a pointer 'next' to the following node. 'head' always points to the first node.\n- newNode() reads one student and returns a new node, so create and all the insert options reuse it.\n- findRoll() walks the list and returns the node with a given roll number (or NULL).\n- Sorting swaps the data inside nodes (swap(p-\u003ed, q-\u003ed)), not the links, which keeps the code short and safe.\n- Reverse changes the direction of every 'next' pointer using three pointers (prev, cur, nxt).\n- In delete, 'prev' follows 'cur' so the previous node can be linked to the node after the deleted one; the same code handles first, last, position and value deletion.\n- main() first creates the list and then loops on the menu until 8.\n*/\n"}, {"num": "3b", "title": "Placement Info Linked List", "file": "Practical_3b_Placement_Info_Linked_List", "code": "// Practical 3b: Placement information of students (with CGPA)\n// Singly linked list: Create, Display, Insert, Reverse, Search, Update, Sort, Delete\n#include \u003ciostream\u003e\nusing namespace std;\n\nstruct Student {\n    int roll;\n    string name;\n    long long prn;\n    float cgpa;\n};\n\nstruct Node {\n    Student d;\n    Node *next;\n};\n\nNode *head = NULL;\n\nNode *newNode() {\n    Node *p = new Node;\n    cout \u003c\u003c \"Enter roll no: \";  cin \u003e\u003e p-\u003ed.roll;\n    cout \u003c\u003c \"Enter name: \";     cin \u003e\u003e p-\u003ed.name;\n    cout \u003c\u003c \"Enter PRN: \";      cin \u003e\u003e p-\u003ed.prn;\n    cout \u003c\u003c \"Enter CGPA: \";       cin \u003e\u003e p-\u003ed.cgpa;\n    p-\u003enext = NULL;\n    return p;\n}\n\nvoid show(Node *p) {\n    cout \u003c\u003c p-\u003ed.roll \u003c\u003c \"\\t\" \u003c\u003c p-\u003ed.name \u003c\u003c \"\\t\" \u003c\u003c p-\u003ed.prn \u003c\u003c \"\\t\" \u003c\u003c p-\u003ed.cgpa \u003c\u003c endl;\n}\n\nvoid display() {\n    if (head == NULL) { cout \u003c\u003c \"List is empty\\n\"; return; }\n    cout \u003c\u003c \"Roll\\tName\\tPRN\\tcgpa\\n\";\n    for (Node *p = head; p != NULL; p = p-\u003enext) show(p);\n}\n\nNode *findRoll(int roll) {\n    Node *p = head;\n    while (p != NULL \u0026\u0026 p-\u003ed.roll != roll) p = p-\u003enext;\n    return p;\n}\n\nvoid create() {\n    char ch;\n    Node *last = head;\n    while (last != NULL \u0026\u0026 last-\u003enext != NULL) last = last-\u003enext;\n    do {\n        Node *p = newNode();\n        if (head == NULL) head = p; else last-\u003enext = p;\n        last = p;\n        cout \u003c\u003c \"Add more? (y/n): \";\n        cin \u003e\u003e ch;\n    } while (ch == 'y');\n}\n\nvoid insertNode() {\n    int ch, pos, roll;\n    do {\n        cout \u003c\u003c \"\\n1.Beginning 2.End 3.At position 4.After a roll no 5.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch \u003c 1 || ch \u003e 4) continue;\n\n        if (ch == 3) { cout \u003c\u003c \"Position: \"; cin \u003e\u003e pos; }\n        if (ch == 4) { cout \u003c\u003c \"Insert after roll no: \"; cin \u003e\u003e roll; }\n\n        Node *p = newNode();\n\n        if (ch == 1 || head == NULL || (ch == 3 \u0026\u0026 pos == 1)) {\n            p-\u003enext = head;\n            head = p;\n        }\n        else if (ch == 2) {\n            Node *t = head;\n            while (t-\u003enext != NULL) t = t-\u003enext;\n            t-\u003enext = p;\n        }\n        else if (ch == 3) {\n            Node *t = head;\n            for (int i = 1; i \u003c pos - 1 \u0026\u0026 t-\u003enext != NULL; i++) t = t-\u003enext;\n            p-\u003enext = t-\u003enext;\n            t-\u003enext = p;\n        }\n        else {\n            Node *t = findRoll(roll);\n            if (t == NULL) { cout \u003c\u003c \"Roll no not found\\n\"; delete p; continue; }\n            p-\u003enext = t-\u003enext;\n            t-\u003enext = p;\n        }\n        display();\n    } while (ch != 5);\n}\n\nvoid reverseList() {\n    Node *prev = NULL, *cur = head, *nxt;\n    while (cur != NULL) {\n        nxt = cur-\u003enext;\n        cur-\u003enext = prev;\n        prev = cur;\n        cur = nxt;\n    }\n    head = prev;\n    display();\n}\n\nvoid search() {\n    int roll;\n    cout \u003c\u003c \"Enter roll no to search: \";\n    cin \u003e\u003e roll;\n    Node *p = findRoll(roll);\n    if (p == NULL) cout \u003c\u003c \"Not found\\n\"; else { cout \u003c\u003c \"Found:\\n\"; show(p); }\n}\n\nvoid update() {\n    int roll, ch;\n    cout \u003c\u003c \"Enter roll no to update: \";\n    cin \u003e\u003e roll;\n    Node *p = findRoll(roll);\n    if (p == NULL) { cout \u003c\u003c \"Not found\\n\"; return; }\n    do {\n        cout \u003c\u003c \"\\n1.Roll no 2.Name 3.PRN 4.cgpa 5.Done\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) cin \u003e\u003e p-\u003ed.roll;\n        else if (ch == 2) cin \u003e\u003e p-\u003ed.name;\n        else if (ch == 3) cin \u003e\u003e p-\u003ed.prn;\n        else if (ch == 4) cin \u003e\u003e p-\u003ed.cgpa;\n    } while (ch != 5);\n    show(p);\n}\n\nvoid sortList() {                       // sort by roll no (swap the data, not the nodes)\n    for (Node *p = head; p != NULL; p = p-\u003enext)\n        for (Node *q = p-\u003enext; q != NULL; q = q-\u003enext)\n            if (p-\u003ed.roll \u003e q-\u003ed.roll) swap(p-\u003ed, q-\u003ed);\n    display();\n}\n\nvoid deleteNode() {\n    int ch, pos, roll;\n    do {\n        cout \u003c\u003c \"\\n1.First 2.Last 3.At position 4.By roll no 5.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch \u003c 1 || ch \u003e 4) continue;\n        if (head == NULL) { cout \u003c\u003c \"List is empty\\n\"; return; }\n\n        Node *prev = NULL, *cur = head;\n        if (ch == 2) {\n            while (cur-\u003enext != NULL) { prev = cur; cur = cur-\u003enext; }\n        }\n        else if (ch == 3) {\n            cout \u003c\u003c \"Position: \";\n            cin \u003e\u003e pos;\n            for (int i = 1; i \u003c pos \u0026\u0026 cur != NULL; i++) { prev = cur; cur = cur-\u003enext; }\n        }\n        else if (ch == 4) {\n            cout \u003c\u003c \"Roll no: \";\n            cin \u003e\u003e roll;\n            while (cur != NULL \u0026\u0026 cur-\u003ed.roll != roll) { prev = cur; cur = cur-\u003enext; }\n        }\n        if (cur == NULL) { cout \u003c\u003c \"Not found\\n\"; continue; }\n\n        if (prev == NULL) head = cur-\u003enext; else prev-\u003enext = cur-\u003enext;\n        delete cur;\n        display();\n    } while (ch != 5);\n}\n\nint main() {\n    int ch;\n    cout \u003c\u003c \"Enter student details:\\n\";\n    create();\n    do {\n        cout \u003c\u003c \"\\n1.Display 2.Insert 3.Reverse 4.Search 5.Update 6.Sort 7.Delete 8.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        switch (ch) {\n            case 1: display(); break;\n            case 2: insertNode(); break;\n            case 3: reverseList(); break;\n            case 4: search(); break;\n            case 5: update(); break;\n            case 6: sortList(); break;\n            case 7: deleteNode(); break;\n        }\n    } while (ch != 8);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\n1. Start.\n2. CREATE: read a student (roll no, name, PRN, CGPA). Make a new node, link it at the end of the list (head if the list is empty). Ask \"add more?\" and repeat while the answer is 'y'.\n3. Show the menu: 1.Display 2.Insert 3.Reverse 4.Search 5.Update 6.Sort 7.Delete 8.Exit.\n4. DISPLAY: start at head and print every node until NULL (print \"empty\" if head is NULL).\n5. INSERT:\n   a) Beginning: new-\u003enext = head; head = new.\n   b) End: go to the last node; last-\u003enext = new.\n   c) At position: go to the node before the position; new-\u003enext = p-\u003enext; p-\u003enext = new.\n   d) After a roll no: search the roll no; new-\u003enext = p-\u003enext; p-\u003enext = new.\n6. REVERSE: take prev = NULL, cur = head. Repeat until cur is NULL: nxt = cur-\u003enext; cur-\u003enext = prev; prev = cur; cur = nxt. Finally head = prev.\n7. SEARCH: read roll no; walk through the list comparing roll numbers; print the details if found, else \"not found\".\n8. UPDATE: search the roll no; if found, read which field to change and store the new value.\n9. SORT: for every node p, for every node q after it: if p.roll \u003e q.roll swap their data. (Result: ascending by roll no.)\n10. DELETE: find the node and the node before it (prev).\n   First: head = head-\u003enext. Last: prev-\u003enext = NULL. By position / by roll no: prev-\u003enext = cur-\u003enext. Then free the node.\n11. Repeat from step 3 until the choice is 8. Stop.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It keeps the placement records (with CGPA) of students in a singly linked list and supports every standard linked-list operation from a menu.\n\nHOW IT WORKS:\n- struct Student stores one record. struct Node = one Student + a pointer 'next' to the following node. 'head' always points to the first node.\n- newNode() reads one student and returns a new node, so create and all the insert options reuse it.\n- findRoll() walks the list and returns the node with a given roll number (or NULL).\n- Sorting swaps the data inside nodes (swap(p-\u003ed, q-\u003ed)), not the links, which keeps the code short and safe.\n- Reverse changes the direction of every 'next' pointer using three pointers (prev, cur, nxt).\n- In delete, 'prev' follows 'cur' so the previous node can be linked to the node after the deleted one; the same code handles first, last, position and value deletion.\n- main() first creates the list and then loops on the menu until 8.\n*/\n"}, {"num": "4", "title": "Doubly Linked List Sort Merge", "file": "Practical_4_Doubly_Linked_List_Sort_Merge", "code": "// Practical 4: Doubly linked list of students (roll, name, marks): Create, Display, Sort, Merge\n#include \u003ciostream\u003e\nusing namespace std;\n\nstruct Node {\n    int roll, marks;\n    string name;\n    Node *prev, *next;\n};\n\nclass DLL {\npublic:\n    Node *head;\n    DLL() { head = NULL; }\n\n    void append(int roll, string name, int marks) {\n        Node *p = new Node;\n        p-\u003eroll = roll; p-\u003ename = name; p-\u003emarks = marks;\n        p-\u003enext = NULL; p-\u003eprev = NULL;\n        if (head == NULL) { head = p; return; }\n        Node *t = head;\n        while (t-\u003enext != NULL) t = t-\u003enext;\n        t-\u003enext = p;\n        p-\u003eprev = t;\n    }\n\n    void create() {\n        int roll, marks, more;\n        string name;\n        do {\n            cout \u003c\u003c \"Enter roll no, name and marks: \";\n            cin \u003e\u003e roll \u003e\u003e name \u003e\u003e marks;\n            append(roll, name, marks);\n            cout \u003c\u003c \"Add more? (1 = yes, 0 = no): \";\n            cin \u003e\u003e more;\n        } while (more == 1);\n    }\n\n    void display() {\n        if (head == NULL) { cout \u003c\u003c \"List is empty\\n\"; return; }\n        cout \u003c\u003c \"Roll\\tName\\tMarks\\n\";\n        for (Node *p = head; p != NULL; p = p-\u003enext)\n            cout \u003c\u003c p-\u003eroll \u003c\u003c \"\\t\" \u003c\u003c p-\u003ename \u003c\u003c \"\\t\" \u003c\u003c p-\u003emarks \u003c\u003c endl;\n    }\n\n    void sort() {                       // ascending by marks (swap data of nodes)\n        for (Node *p = head; p != NULL; p = p-\u003enext)\n            for (Node *q = p-\u003enext; q != NULL; q = q-\u003enext)\n                if (p-\u003emarks \u003e q-\u003emarks) {\n                    swap(p-\u003eroll, q-\u003eroll);\n                    swap(p-\u003ename, q-\u003ename);\n                    swap(p-\u003emarks, q-\u003emarks);\n                }\n    }\n\n    // Merge two sorted lists into this list (new nodes are created)\n    void merge(DLL \u0026a, DLL \u0026b) {\n        Node *p = a.head, *q = b.head;\n        while (p != NULL \u0026\u0026 q != NULL) {\n            if (p-\u003emarks \u003c= q-\u003emarks) { append(p-\u003eroll, p-\u003ename, p-\u003emarks); p = p-\u003enext; }\n            else                      { append(q-\u003eroll, q-\u003ename, q-\u003emarks); q = q-\u003enext; }\n        }\n        for (; p != NULL; p = p-\u003enext) append(p-\u003eroll, p-\u003ename, p-\u003emarks);\n        for (; q != NULL; q = q-\u003enext) append(q-\u003eroll, q-\u003ename, q-\u003emarks);\n    }\n};\n\nint main() {\n    DLL d1, d2, d3;\n    int ch;\n    do {\n        cout \u003c\u003c \"\\n1.Create and display 2.Sort 3.Merge 4.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) {\n            cout \u003c\u003c \"\\nFirst list:\\n\";  d1.create(); d1.display();\n            cout \u003c\u003c \"\\nSecond list:\\n\"; d2.create(); d2.display();\n        }\n        else if (ch == 2) {\n            d1.sort(); cout \u003c\u003c \"\\nSorted first list:\\n\";  d1.display();\n            d2.sort(); cout \u003c\u003c \"\\nSorted second list:\\n\"; d2.display();\n        }\n        else if (ch == 3) {\n            d1.sort(); d2.sort();           // merge needs sorted lists\n            d3.head = NULL;\n            d3.merge(d1, d2);\n            cout \u003c\u003c \"\\nMerged list:\\n\";\n            d3.display();\n        }\n    } while (ch != 4);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\n1. Start.\n2. CREATE: repeat -\u003e read roll no, name, marks; make a new node; go to the last node p; set p-\u003enext = new and new-\u003eprev = p (if list is empty the new node is head). Stop when the user enters 0.\n3. DISPLAY: start from head and print every node till NULL.\n4. SORT (ascending by marks): for every node p, for every node q after p: if p.marks \u003e q.marks, swap their data (roll, name, marks).\n5. MERGE two sorted lists A and B into a new list C:\n   a) Take p at head of A and q at head of B.\n   b) While both p and q exist: if p.marks \u003c= q.marks append p's data to C and move p ahead, else append q's data and move q ahead.\n   c) Append all remaining nodes of whichever list is left.\n6. Menu: 1.Create and display both lists 2.Sort both 3.Merge (sort both, then merge) 4.Exit. Repeat until 4.\n7. Stop.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It stores students' roll no, name and marks (technical exam of a recruitment cell) in two doubly linked lists, sorts each list by marks, and merges the two sorted lists into one sorted list.\n\nHOW IT WORKS:\n- Each Node has two pointers: prev (to the previous node) and next (to the next node), so the list can be walked in both directions.\n- append() adds a node at the end and sets both links correctly; create(), and merge() use it.\n- sort() compares every pair of nodes and swaps the data when they are out of order.\n- merge() is the same idea as the merge step of merge sort: always take the smaller marks from the front of the two lists. Because both lists are sorted first, the result C is sorted.\n- main() holds three lists d1, d2, d3 and a menu loop.\n*/\n"}, {"num": "5", "title": "Pizza Parlour Circular Linked List", "file": "Practical_5_Pizza_Parlour_Circular_Linked_List", "code": "// Practical 5: Pizza parlour order handling using a circular linked list (max 8 pending orders)\n#include \u003ciostream\u003e\nusing namespace std;\n\nconst int MAX = 8;\n\nstruct Node {\n    int order_no;\n    Node *next;\n};\n\nclass OrderList {\n    Node *head, *tail;\n    int count, next_id;\npublic:\n    OrderList() { head = tail = NULL; count = 0; next_id = 1; }\n\n    void place() {\n        if (count == MAX) { cout \u003c\u003c \"Parlour is full, cannot take more orders\\n\"; return; }\n        Node *p = new Node;\n        p-\u003eorder_no = next_id++;\n        if (head == NULL) head = p; else tail-\u003enext = p;\n        tail = p;\n        tail-\u003enext = head;              // keep the list circular\n        count++;\n        cout \u003c\u003c \"Order \" \u003c\u003c p-\u003eorder_no \u003c\u003c \" placed\\n\";\n    }\n\n    void serve() {\n        if (head == NULL) { cout \u003c\u003c \"No orders to serve\\n\"; return; }\n        Node *p = head;\n        cout \u003c\u003c \"Order served: \" \u003c\u003c p-\u003eorder_no \u003c\u003c endl;\n        if (head == tail) head = tail = NULL;\n        else { head = head-\u003enext; tail-\u003enext = head; }\n        delete p;\n        count--;\n    }\n\n    void display() {\n        if (head == NULL) { cout \u003c\u003c \"No orders pending\\n\"; return; }\n        Node *p = head;\n        do {\n            cout \u003c\u003c p-\u003eorder_no \u003c\u003c \" \";\n            p = p-\u003enext;\n        } while (p != head);\n        cout \u003c\u003c endl;\n    }\n};\n\nint main() {\n    OrderList o;\n    int ch;\n    do {\n        cout \u003c\u003c \"\\n--- Pizza Parlour ---\\n1.Place order 2.Display orders 3.Serve order 4.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) o.place();\n        else if (ch == 2) o.display();\n        else if (ch == 3) o.serve();\n    } while (ch != 4);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\n1. Start. Keep head, tail, count = 0 and next order number = 1. Maximum pending orders = 8.\n2. Show the menu: 1.Place order 2.Display orders 3.Serve order 4.Exit.\n3. PLACE ORDER:\n   a) If count == 8, print \"parlour full\" and stop this step.\n   b) Create a new node with order number = next number (then increase it).\n   c) If the list is empty, head = new; otherwise tail-\u003enext = new.\n   d) tail = new; tail-\u003enext = head (keeps it circular); count++.\n4. SERVE ORDER:\n   a) If the list is empty, print \"no orders\".\n   b) Print the order number at head. If head == tail, the list becomes empty (head = tail = NULL).\n   c) Otherwise head = head-\u003enext and tail-\u003enext = head. Delete the old head node; count--.\n5. DISPLAY: start at head, print each order and move to next until we come back to head.\n6. Repeat from step 2 until the choice is 4. Stop.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It simulates a pizza parlour that can hold at most 8 pending orders. Orders are served in the order they were placed (first come, first served).\n\nHOW IT WORKS:\n- A circular linked list is a linked list where the last node points back to the first one. Here 'tail-\u003enext' is always 'head'.\n- Keeping a tail pointer lets us add an order at the end in O(1) without walking the whole list.\n- Serving removes the node at head, then the tail is re-linked to the new head so the list stays circular.\n- Display uses a do-while loop that stops when the pointer returns to head (we cannot stop at NULL because a circular list has no NULL).\n- 'count' is used to refuse new orders once 8 orders are pending.\n*/\n"}, {"num": "6a", "title": "Expression Conversion Menu Driven", "file": "Practical_6a_Expression_Conversion_Menu_Driven", "code": "// Practical 6a: Menu driven - Prefix to Infix, Infix to Postfix, Postfix evaluation (using stack)\n// Operands: single letters/digits. Operators: + - * / ^\n#include \u003ciostream\u003e\nusing namespace std;\n\nclass Stack {\n    string a[100];\n    int top;\npublic:\n    Stack() { top = -1; }\n    bool empty() { return top == -1; }\n    void push(string s) { a[++top] = s; }\n    string pop() { return a[top--]; }\n    string peek() { return a[top]; }\n};\n\nbool isOperator(char c) {\n    return c == '+' || c == '-' || c == '*' || c == '/' || c == '^';\n}\n\nint prec(char c) {\n    if (c == '^') return 3;\n    if (c == '*' || c == '/') return 2;\n    if (c == '+' || c == '-') return 1;\n    return 0;                           // for '('\n}\n\nstring prefixToInfix(string pre) {\n    Stack s;\n    for (int i = pre.length() - 1; i \u003e= 0; i--) {   // scan right to left\n        if (isOperator(pre[i])) {\n            string x = s.pop();\n            string y = s.pop();\n            s.push(\"(\" + x + pre[i] + y + \")\");\n        } else\n            s.push(string(1, pre[i]));\n    }\n    return s.pop();\n}\n\nstring infixToPostfix(string in) {\n    Stack s;\n    string post = \"\";\n    for (int i = 0; i \u003c in.length(); i++) {\n        char c = in[i];\n        if (isalnum(c)) post += c;\n        else if (c == '(') s.push(\"(\");\n        else if (c == ')') {\n            while (!s.empty() \u0026\u0026 s.peek() != \"(\") post += s.pop();\n            s.pop();                    // remove '('\n        }\n        else if (isOperator(c)) {\n            while (!s.empty() \u0026\u0026 (prec(s.peek()[0]) \u003e prec(c) ||\n                                  (prec(s.peek()[0]) == prec(c) \u0026\u0026 c != '^')))\n                post += s.pop();\n            s.push(string(1, c));\n        }\n    }\n    while (!s.empty()) post += s.pop();\n    return post;\n}\n\nint power(int a, int b) {\n    int r = 1;\n    while (b-- \u003e 0) r *= a;\n    return r;\n}\n\nint evaluatePostfix(string post) {\n    Stack s;\n    for (int i = 0; i \u003c post.length(); i++) {\n        char c = post[i];\n        if (isdigit(c)) s.push(string(1, c));\n        else if (isOperator(c)) {\n            int b = stoi(s.pop());\n            int a = stoi(s.pop());\n            int r;\n            if (c == '+') r = a + b;\n            else if (c == '-') r = a - b;\n            else if (c == '*') r = a * b;\n            else if (c == '/') r = a / b;\n            else r = power(a, b);\n            s.push(to_string(r));\n        }\n    }\n    return stoi(s.pop());\n}\n\nint main() {\n    int ch;\n    string e;\n    do {\n        cout \u003c\u003c \"\\n1.Prefix to Infix 2.Infix to Postfix 3.Postfix Evaluation 4.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) {\n            cout \u003c\u003c \"Enter prefix expression: \"; cin \u003e\u003e e;\n            cout \u003c\u003c \"Infix: \" \u003c\u003c prefixToInfix(e) \u003c\u003c endl;\n        }\n        else if (ch == 2) {\n            cout \u003c\u003c \"Enter infix expression: \"; cin \u003e\u003e e;\n            cout \u003c\u003c \"Postfix: \" \u003c\u003c infixToPostfix(e) \u003c\u003c endl;\n        }\n        else if (ch == 3) {\n            cout \u003c\u003c \"Enter postfix expression (single digits): \"; cin \u003e\u003e e;\n            cout \u003c\u003c \"Result: \" \u003c\u003c evaluatePostfix(e) \u003c\u003c endl;\n        }\n    } while (ch != 4);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\nINFIX TO POSTFIX:\n1. Scan the infix expression from left to right.\n2. If the character is an operand (letter/digit), add it to the postfix string.\n3. If it is '(', push it on the stack.\n4. If it is ')', pop operators from the stack and add them to postfix until '(' is found; then remove '('.\n5. If it is an operator, pop and add to postfix all operators on the stack having higher or equal precedence (for ^ only higher), then push the current operator.\n6. At the end, pop all remaining operators from the stack into postfix.\n(Precedence: ^ = 3, * / = 2, + - = 1)\n\nPREFIX TO INFIX:\n1. Scan the prefix expression from RIGHT to LEFT.\n2. If it is an operand, push it on the stack.\n3. If it is an operator, pop two operands: first = op1, second = op2. Push \"(\" + op1 + operator + op2 + \")\".\n4. The one string left on the stack is the infix expression.\n\nPOSTFIX EVALUATION:\n1. Scan the postfix expression from left to right.\n2. If it is a digit, push it on the stack.\n3. If it is an operator, pop b (top) and then a; compute a operator b; push the result.\n4. The last value on the stack is the answer.\n\nMENU: Show 1.Prefix to Infix 2.Infix to Postfix 3.Postfix Evaluation 4.Exit, run the chosen part, and repeat until 4.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It converts expressions between notations (prefix to infix, infix to postfix) and evaluates a postfix expression, all using a stack.\n\nHOW IT WORKS:\n- Infix (a+b) has operators between operands, prefix (+ab) before them and postfix (ab+) after them. Computers prefer postfix because it needs no brackets or precedence rules.\n- class Stack is a simple array-based stack of strings with push, pop, peek and empty.\n- infixToPostfix() uses the stack to hold operators until it is correct to output them, using precedence() to compare. Example: a+b*(c-d) becomes abcd-*+.\n- prefixToInfix() reads from the right so that operands are already on the stack when the operator arrives. Example: -+ab*cd becomes ((a+b)-(c*d)).\n- evaluatePostfix() works for single-digit numbers. Example: 23*4+ gives 10.\n- main() shows a menu so you can run any of the three parts repeatedly.\n*/\n"}, {"num": "6b", "title": "Expression Conversion Sequential", "file": "Practical_6b_Expression_Conversion_Sequential", "code": "// Practical 6b: Prefix to Infix, Infix to Postfix, Postfix evaluation (using stack)\n// Operands: single letters/digits. Operators: + - * / ^\n#include \u003ciostream\u003e\nusing namespace std;\n\nclass Stack {\n    string a[100];\n    int top;\npublic:\n    Stack() { top = -1; }\n    bool empty() { return top == -1; }\n    void push(string s) { a[++top] = s; }\n    string pop() { return a[top--]; }\n    string peek() { return a[top]; }\n};\n\nbool isOperator(char c) {\n    return c == '+' || c == '-' || c == '*' || c == '/' || c == '^';\n}\n\nint prec(char c) {\n    if (c == '^') return 3;\n    if (c == '*' || c == '/') return 2;\n    if (c == '+' || c == '-') return 1;\n    return 0;                           // for '('\n}\n\nstring prefixToInfix(string pre) {\n    Stack s;\n    for (int i = pre.length() - 1; i \u003e= 0; i--) {   // scan right to left\n        if (isOperator(pre[i])) {\n            string x = s.pop();\n            string y = s.pop();\n            s.push(\"(\" + x + pre[i] + y + \")\");\n        } else\n            s.push(string(1, pre[i]));\n    }\n    return s.pop();\n}\n\nstring infixToPostfix(string in) {\n    Stack s;\n    string post = \"\";\n    for (int i = 0; i \u003c in.length(); i++) {\n        char c = in[i];\n        if (isalnum(c)) post += c;\n        else if (c == '(') s.push(\"(\");\n        else if (c == ')') {\n            while (!s.empty() \u0026\u0026 s.peek() != \"(\") post += s.pop();\n            s.pop();                    // remove '('\n        }\n        else if (isOperator(c)) {\n            while (!s.empty() \u0026\u0026 (prec(s.peek()[0]) \u003e prec(c) ||\n                                  (prec(s.peek()[0]) == prec(c) \u0026\u0026 c != '^')))\n                post += s.pop();\n            s.push(string(1, c));\n        }\n    }\n    while (!s.empty()) post += s.pop();\n    return post;\n}\n\nint power(int a, int b) {\n    int r = 1;\n    while (b-- \u003e 0) r *= a;\n    return r;\n}\n\nint evaluatePostfix(string post) {\n    Stack s;\n    for (int i = 0; i \u003c post.length(); i++) {\n        char c = post[i];\n        if (isdigit(c)) s.push(string(1, c));\n        else if (isOperator(c)) {\n            int b = stoi(s.pop());\n            int a = stoi(s.pop());\n            int r;\n            if (c == '+') r = a + b;\n            else if (c == '-') r = a - b;\n            else if (c == '*') r = a * b;\n            else if (c == '/') r = a / b;\n            else r = power(a, b);\n            s.push(to_string(r));\n        }\n    }\n    return stoi(s.pop());\n}\n\nint main() {\n    string prefix, infix, postfix;\n\n    cout \u003c\u003c \"Enter prefix expression: \";\n    cin \u003e\u003e prefix;\n    cout \u003c\u003c \"Prefix to Infix: \" \u003c\u003c prefixToInfix(prefix) \u003c\u003c endl;\n\n    cout \u003c\u003c \"Enter infix expression: \";\n    cin \u003e\u003e infix;\n    cout \u003c\u003c \"Infix to Postfix: \" \u003c\u003c infixToPostfix(infix) \u003c\u003c endl;\n\n    cout \u003c\u003c \"Enter postfix expression to evaluate (single digits): \";\n    cin \u003e\u003e postfix;\n    cout \u003c\u003c \"Postfix Evaluation: \" \u003c\u003c evaluatePostfix(postfix) \u003c\u003c endl;\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\nINFIX TO POSTFIX:\n1. Scan the infix expression from left to right.\n2. If the character is an operand (letter/digit), add it to the postfix string.\n3. If it is '(', push it on the stack.\n4. If it is ')', pop operators from the stack and add them to postfix until '(' is found; then remove '('.\n5. If it is an operator, pop and add to postfix all operators on the stack having higher or equal precedence (for ^ only higher), then push the current operator.\n6. At the end, pop all remaining operators from the stack into postfix.\n(Precedence: ^ = 3, * / = 2, + - = 1)\n\nPREFIX TO INFIX:\n1. Scan the prefix expression from RIGHT to LEFT.\n2. If it is an operand, push it on the stack.\n3. If it is an operator, pop two operands: first = op1, second = op2. Push \"(\" + op1 + operator + op2 + \")\".\n4. The one string left on the stack is the infix expression.\n\nPOSTFIX EVALUATION:\n1. Scan the postfix expression from left to right.\n2. If it is a digit, push it on the stack.\n3. If it is an operator, pop b (top) and then a; compute a operator b; push the result.\n4. The last value on the stack is the answer.\n\nMAIN: Read a prefix expression and convert it; read an infix expression and convert it; read a postfix expression and evaluate it. Stop.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It converts expressions between notations (prefix to infix, infix to postfix) and evaluates a postfix expression, all using a stack.\n\nHOW IT WORKS:\n- Infix (a+b) has operators between operands, prefix (+ab) before them and postfix (ab+) after them. Computers prefer postfix because it needs no brackets or precedence rules.\n- class Stack is a simple array-based stack of strings with push, pop, peek and empty.\n- infixToPostfix() uses the stack to hold operators until it is correct to output them, using precedence() to compare. Example: a+b*(c-d) becomes abcd-*+.\n- prefixToInfix() reads from the right so that operands are already on the stack when the operator arrives. Example: -+ab*cd becomes ((a+b)-(c*d)).\n- evaluatePostfix() works for single-digit numbers. Example: 23*4+ gives 10.\n- main() simply runs the three parts one after another without a menu.\n*/\n"}, {"num": "7", "title": "Sudoku Backtracking", "file": "Practical_7_Sudoku_Backtracking", "code": "// Practical 7: Solve a 4x4 Sudoku (2x2 boxes) using backtracking\n#include \u003ciostream\u003e\nusing namespace std;\n\nint board[4][4];\n\n// Can 'val' be placed at (row, col)?\nbool isSafe(int row, int col, int val) {\n    for (int i = 0; i \u003c 4; i++)                     // check row and column\n        if (board[row][i] == val || board[i][col] == val) return false;\n\n    int r = row - row % 2, c = col - col % 2;       // top-left of the 2x2 box\n    for (int i = 0; i \u003c 2; i++)\n        for (int j = 0; j \u003c 2; j++)\n            if (board[r + i][c + j] == val) return false;\n    return true;\n}\n\nbool solve() {\n    for (int row = 0; row \u003c 4; row++)\n        for (int col = 0; col \u003c 4; col++)\n            if (board[row][col] == 0) {             // first empty cell\n                for (int val = 1; val \u003c= 4; val++)\n                    if (isSafe(row, col, val)) {\n                        board[row][col] = val;\n                        if (solve()) return true;\n                        board[row][col] = 0;        // backtrack\n                    }\n                return false;                       // nothing fits here\n            }\n    return true;                                    // no empty cell left\n}\n\nint main() {\n    cout \u003c\u003c \"Enter 4x4 sudoku (0 for empty cell):\\n\";\n    for (int i = 0; i \u003c 4; i++)\n        for (int j = 0; j \u003c 4; j++)\n            cin \u003e\u003e board[i][j];\n\n    if (solve()) {\n        cout \u003c\u003c \"Solved Sudoku:\\n\";\n        for (int i = 0; i \u003c 4; i++) {\n            for (int j = 0; j \u003c 4; j++) cout \u003c\u003c board[i][j] \u003c\u003c \" \";\n            cout \u003c\u003c endl;\n        }\n    } else\n        cout \u003c\u003c \"Solution not possible\\n\";\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\n1. Start. Read the 4x4 board (0 means empty).\n2. solve():\n   a) Find the first empty cell (row, col). If there is none, the board is solved -\u003e return true.\n   b) For val = 1 to 4:\n        if isSafe(row, col, val): put val in the cell and call solve() again.\n        If that call returns true, return true.\n        Otherwise remove val (set the cell back to 0)  \u003c- this is BACKTRACKING.\n   c) If no value fits, return false.\n3. isSafe(row, col, val): return false if val is already in the same row, the same column, or the same 2x2 box; otherwise return true.\n4. If solve() is true print the board, else print \"Solution not possible\". Stop.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It solves a 4x4 Sudoku (digits 1 to 4, every row, column and 2x2 box has each digit exactly once).\n\nHOW IT WORKS:\n- It uses backtracking: try a digit in an empty cell; if it is safe, move on to the next empty cell. If later we get stuck, come back, erase the digit and try the next one.\n- isSafe() checks the row and column in one loop and then the 2x2 box. The box's top-left corner is (row - row%2, col - col%2).\n- solve() is recursive. Each call fills one empty cell, so the recursion depth is at most the number of empty cells.\n- Example input: row 1 = 1 0 0 0 etc.; the program prints the completed board.\n*/\n"}, {"num": "8", "title": "Round Robin Scheduling", "file": "Practical_8_Round_Robin_Scheduling", "code": "// Practical 8: Round Robin CPU scheduling - completion, turnaround and waiting time\n#include \u003ciostream\u003e\n#include \u003cqueue\u003e\nusing namespace std;\n\nint main() {\n    int n, tq;\n    int arrival[20], burst[20], remain[20], completion[20];\n    bool inQueue[20] = {false};\n\n    cout \u003c\u003c \"Enter number of processes: \";\n    cin \u003e\u003e n;\n    cout \u003c\u003c \"Enter time quantum: \";\n    cin \u003e\u003e tq;\n    for (int i = 0; i \u003c n; i++) {\n        cout \u003c\u003c \"Process \" \u003c\u003c i + 1 \u003c\u003c \" arrival time: \"; cin \u003e\u003e arrival[i];\n        cout \u003c\u003c \"Process \" \u003c\u003c i + 1 \u003c\u003c \" burst time: \";   cin \u003e\u003e burst[i];\n        remain[i] = burst[i];\n    }\n\n    queue\u003cint\u003e q;\n    int time = 0, done = 0;\n\n    while (done \u003c n) {\n        // put all processes that have arrived into the queue\n        for (int i = 0; i \u003c n; i++)\n            if (!inQueue[i] \u0026\u0026 arrival[i] \u003c= time) { q.push(i); inQueue[i] = true; }\n\n        if (q.empty()) { time++; continue; }        // CPU idle\n\n        int i = q.front();\n        q.pop();\n        int run = (remain[i] \u003c tq) ? remain[i] : tq;\n        time += run;\n        remain[i] -= run;\n\n        for (int j = 0; j \u003c n; j++)                 // new arrivals while process i was running\n            if (!inQueue[j] \u0026\u0026 arrival[j] \u003c= time) { q.push(j); inQueue[j] = true; }\n\n        if (remain[i] \u003e 0) q.push(i);\n        else { completion[i] = time; done++; }\n    }\n\n    float totalCT = 0, totalTAT = 0, totalWT = 0;\n    cout \u003c\u003c \"\\nProcess\\tArrival\\tBurst\\tCompletion\\tTurnaround\\tWaiting\\n\";\n    for (int i = 0; i \u003c n; i++) {\n        int tat = completion[i] - arrival[i];\n        int wt = tat - burst[i];\n        totalCT += completion[i]; totalTAT += tat; totalWT += wt;\n        cout \u003c\u003c \"P\" \u003c\u003c i + 1 \u003c\u003c \"\\t\" \u003c\u003c arrival[i] \u003c\u003c \"\\t\" \u003c\u003c burst[i] \u003c\u003c \"\\t\"\n             \u003c\u003c completion[i] \u003c\u003c \"\\t\\t\" \u003c\u003c tat \u003c\u003c \"\\t\\t\" \u003c\u003c wt \u003c\u003c endl;\n    }\n    cout \u003c\u003c \"\\nAverage Completion Time = \" \u003c\u003c totalCT / n;\n    cout \u003c\u003c \"\\nAverage Turnaround Time = \" \u003c\u003c totalTAT / n;\n    cout \u003c\u003c \"\\nAverage Waiting Time    = \" \u003c\u003c totalWT / n \u003c\u003c endl;\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\n1. Start. Read the number of processes n and the time quantum tq.\n2. For every process read arrival time and burst time. Set remaining time = burst time.\n3. Set time = 0 and done = 0. Create an empty ready queue.\n4. While done \u003c n:\n   a) Add to the queue every process that has arrived (arrival \u003c= time) and is not in the queue yet.\n   b) If the queue is empty, time = time + 1 (CPU idle) and continue.\n   c) Take the process i at the front of the queue.\n   d) run = minimum(tq, remaining[i]); time = time + run; remaining[i] = remaining[i] - run.\n   e) Add the newly arrived processes to the queue.\n   f) If remaining[i] \u003e 0, put i at the back of the queue; else completion[i] = time and done++.\n5. For every process: Turnaround time = Completion - Arrival; Waiting time = Turnaround - Burst.\n6. Print the table and the averages. Stop.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It simulates Round Robin CPU scheduling. Every process gets the CPU for at most one time quantum and then goes to the back of the queue if it is not finished. It prints completion, turnaround and waiting time of each process and their averages.\n\nHOW IT WORKS:\n- A queue holds the ready processes in the order they will run.\n- 'time' is the clock. A process runs for min(quantum, remaining burst).\n- Processes that arrive while another one is running are added to the queue before the running one is put back, which is the correct Round Robin order.\n- Example: tq = 2; P1(0,5), P2(1,4), P3(2,2) give completion times 11, 10, 6, so average waiting time = 4.33.\n*/\n"}, {"num": "9a", "title": "Deque Array Shopping List", "file": "Practical_9a_Deque_Array_Shopping_List", "code": "// Practical 9a: Double ended queue using an array (shopping list)\n// Input restricted deque  : insert only at rear, delete from both ends\n// Output restricted deque : delete only from front, insert at both ends\n#include \u003ciostream\u003e\nusing namespace std;\n\nconst int MAX = 20;\n\nclass Deque {\n    int a[MAX], front, rear;\npublic:\n    Deque() { front = rear = -1; }\n\n    void insertRear(int x) {\n        if (rear == MAX - 1) { cout \u003c\u003c \"Insertion not possible (full)\\n\"; return; }\n        if (front == -1) front = 0;\n        a[++rear] = x;\n        cout \u003c\u003c \"Inserted: \" \u003c\u003c x \u003c\u003c endl;\n    }\n\n    void insertFront(int x) {\n        if (front == -1) { front = rear = 0; a[0] = x; }\n        else if (front \u003e 0) a[--front] = x;\n        else { cout \u003c\u003c \"Insertion not possible at front\\n\"; return; }\n        cout \u003c\u003c \"Inserted: \" \u003c\u003c x \u003c\u003c endl;\n    }\n\n    void deleteFront() {\n        if (front == -1) { cout \u003c\u003c \"Deque is empty\\n\"; return; }\n        cout \u003c\u003c \"Deleted: \" \u003c\u003c a[front] \u003c\u003c endl;\n        if (front == rear) front = rear = -1; else front++;\n    }\n\n    void deleteRear() {\n        if (front == -1) { cout \u003c\u003c \"Deque is empty\\n\"; return; }\n        cout \u003c\u003c \"Deleted: \" \u003c\u003c a[rear] \u003c\u003c endl;\n        if (front == rear) front = rear = -1; else rear--;\n    }\n\n    void display() {\n        if (front == -1) { cout \u003c\u003c \"Deque is empty\\n\"; return; }\n        for (int i = front; i \u003c= rear; i++) cout \u003c\u003c a[i] \u003c\u003c \" \";\n        cout \u003c\u003c endl;\n    }\n};\n\nint main() {\n    Deque inputRestricted, outputRestricted;\n    int ch, ch1, x;\n    do {\n        cout \u003c\u003c \"\\n--- Shopping List ---\\n1.Input restricted deque 2.Output restricted deque 3.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) {\n            do {\n                cout \u003c\u003c \"\\n1.Insert 2.Delete at front 3.Delete at rear 4.Display 5.Back\\nChoice: \";\n                cin \u003e\u003e ch1;\n                if (ch1 == 1) { cout \u003c\u003c \"Enter item: \"; cin \u003e\u003e x; inputRestricted.insertRear(x); }\n                else if (ch1 == 2) inputRestricted.deleteFront();\n                else if (ch1 == 3) inputRestricted.deleteRear();\n                else if (ch1 == 4) inputRestricted.display();\n            } while (ch1 != 5);\n        }\n        else if (ch == 2) {\n            do {\n                cout \u003c\u003c \"\\n1.Insert at front 2.Insert at rear 3.Delete 4.Display 5.Back\\nChoice: \";\n                cin \u003e\u003e ch1;\n                if (ch1 == 1) { cout \u003c\u003c \"Enter item: \"; cin \u003e\u003e x; outputRestricted.insertFront(x); }\n                else if (ch1 == 2) { cout \u003c\u003c \"Enter item: \"; cin \u003e\u003e x; outputRestricted.insertRear(x); }\n                else if (ch1 == 3) outputRestricted.deleteFront();\n                else if (ch1 == 4) outputRestricted.display();\n            } while (ch1 != 5);\n        }\n    } while (ch != 3);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\nA deque is a queue in which insertion and deletion can happen at both ends. Array a[MAX] with front = rear = -1 (empty).\n\nINSERT AT REAR:\n1. If rear == MAX-1, print \"full\". 2. If front == -1, set front = 0. 3. rear++ and a[rear] = x.\n\nINSERT AT FRONT:\n1. If the deque is empty, front = rear = 0 and a[0] = x.\n2. Else if front \u003e 0, front-- and a[front] = x.\n3. Else print \"insertion not possible\".\n\nDELETE AT FRONT:\n1. If front == -1, print \"empty\".\n2. Print a[front]. If front == rear, the deque becomes empty (front = rear = -1); else front++.\n\nDELETE AT REAR:\n1. If front == -1, print \"empty\".\n2. Print a[rear]. If front == rear, front = rear = -1; else rear--.\n\nDISPLAY: print a[front] to a[rear]; if front == -1 print \"empty\".\n\nMAIN MENU:\n1. Input restricted deque: only INSERT AT REAR, but DELETE at both front and rear.\n2. Output restricted deque: only DELETE AT FRONT, but INSERT at both front and rear.\n3. Exit. (Each sub-menu repeats until 5 = Back.)\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It implements a double-ended queue (deque) with an array and uses it for a shopping list. Two types of deque are shown:\n- Input restricted: items can be added only at one end (rear) but removed from both ends.\n- Output restricted: items can be removed only from one end (front) but added at both ends.\n\nHOW IT WORKS:\n- 'front' and 'rear' are array indexes of the first and last item; -1 means the deque is empty.\n- class Deque has the four basic operations. The restriction is not inside the class; it is applied by the menu, which simply offers only the allowed operations for each type.\n- Two objects are used: inputRestricted and outputRestricted, so the two lists are separate.\n- Limitation of the array version: space freed at the front is not reused when inserting at the rear.\n*/\n"}, {"num": "9b", "title": "Deque Linked List Shopping Mall", "file": "Practical_9b_Deque_Linked_List_Shopping_Mall", "code": "// Practical 9b: Double ended queue using a doubly linked list (customers in a shopping mall)\n#include \u003ciostream\u003e\nusing namespace std;\n\nstruct Node {\n    int customer;\n    Node *prev, *next;\n};\n\nclass Deque {\n    Node *front, *rear;\npublic:\n    Deque() { front = rear = NULL; }\n\n    void insertFront(int x) {\n        Node *p = new Node;\n        p-\u003ecustomer = x; p-\u003eprev = NULL; p-\u003enext = front;\n        if (front == NULL) rear = p; else front-\u003eprev = p;\n        front = p;\n    }\n\n    void insertRear(int x) {\n        Node *p = new Node;\n        p-\u003ecustomer = x; p-\u003enext = NULL; p-\u003eprev = rear;\n        if (rear == NULL) front = p; else rear-\u003enext = p;\n        rear = p;\n    }\n\n    void deleteFront() {\n        if (front == NULL) { cout \u003c\u003c \"No customers inside the mall\\n\"; return; }\n        Node *p = front;\n        front = front-\u003enext;\n        if (front == NULL) rear = NULL; else front-\u003eprev = NULL;\n        delete p;\n    }\n\n    void deleteRear() {\n        if (rear == NULL) { cout \u003c\u003c \"No customers inside the mall\\n\"; return; }\n        Node *p = rear;\n        rear = rear-\u003eprev;\n        if (rear == NULL) front = NULL; else rear-\u003enext = NULL;\n        delete p;\n    }\n\n    void display() {\n        if (front == NULL) { cout \u003c\u003c \"No customers inside the mall\\n\"; return; }\n        for (Node *p = front; p != NULL; p = p-\u003enext) cout \u003c\u003c p-\u003ecustomer \u003c\u003c \" \";\n        cout \u003c\u003c endl;\n    }\n};\n\nint main() {\n    Deque d;\n    int ch, x;\n    do {\n        cout \u003c\u003c \"\\n--- Shopping Mall ---\\n\"\n             \u003c\u003c \"1.Enter from front gate\\n2.Enter from rear gate\\n\"\n             \u003c\u003c \"3.Exit from front gate\\n4.Exit from rear gate\\n\"\n             \u003c\u003c \"5.Display customers\\n6.Quit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) { cout \u003c\u003c \"Customer no: \"; cin \u003e\u003e x; d.insertFront(x); }\n        else if (ch == 2) { cout \u003c\u003c \"Customer no: \"; cin \u003e\u003e x; d.insertRear(x); }\n        else if (ch == 3) d.deleteFront();\n        else if (ch == 4) d.deleteRear();\n        else if (ch == 5) d.display();\n    } while (ch != 6);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\nEach node has: customer number, prev pointer, next pointer. 'front' and 'rear' point to the first and last node (both NULL when the deque is empty).\n\nINSERT FRONT: make node; node-\u003enext = front; node-\u003eprev = NULL. If empty, rear = node, else front-\u003eprev = node. front = node.\nINSERT REAR : make node; node-\u003eprev = rear; node-\u003enext = NULL. If empty, front = node, else rear-\u003enext = node. rear = node.\nDELETE FRONT: if empty print message. temp = front; front = front-\u003enext. If front is NULL then rear = NULL, else front-\u003eprev = NULL. Delete temp.\nDELETE REAR : if empty print message. temp = rear; rear = rear-\u003eprev. If rear is NULL then front = NULL, else rear-\u003enext = NULL. Delete temp.\nDISPLAY     : start at front, print each customer number till NULL.\n\nMENU: 1.Enter from front gate 2.Enter from rear gate 3.Exit from front gate 4.Exit from rear gate 5.Display 6.Quit. Repeat until 6.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It simulates customers entering and leaving a shopping mall through a front gate and a rear gate, using a deque built from a doubly linked list.\n\nHOW IT WORKS:\n- A doubly linked list is ideal for a deque, because with prev and next pointers we can add or remove at either end in O(1) time and there is no size limit.\n- Entering from the front gate = insertFront, rear gate = insertRear, leaving from the front = deleteFront, leaving from the rear = deleteRear.\n- Special care is taken for the first insertion and the last deletion, where both front and rear must be set or cleared together.\n- With only some of the operations allowed, the same class behaves as an input restricted or an output restricted deque.\n*/\n"}, {"num": "10", "title": "Student Sorting Searching", "file": "Practical_10_Student_Sorting_Searching", "code": "// Practical 10: Student records - sorting and searching\n// Bubble sort (roll no), Insertion sort (name), Quick sort (SGPA, top 10),\n// Linear search (SGPA), Binary search (name), Fibonacci search (name -\u003e Computer dept?)\n#include \u003ciostream\u003e\nusing namespace std;\n\nstruct Student {\n    int roll;\n    string name;\n    double sgpa;\n    string dept;\n};\n\nStudent s[100];\nint n = 0;\n\nstring lower(string x) {\n    for (int i = 0; i \u003c x.length(); i++) x[i] = tolower(x[i]);\n    return x;\n}\n\nvoid show(Student \u0026x) {\n    cout \u003c\u003c x.roll \u003c\u003c \"\\t\" \u003c\u003c x.name \u003c\u003c \"\\t\" \u003c\u003c x.sgpa \u003c\u003c \"\\t\" \u003c\u003c x.dept \u003c\u003c endl;\n}\n\nvoid display(int count) {\n    cout \u003c\u003c \"Roll\\tName\\tSGPA\\tDept\\n\";\n    for (int i = 0; i \u003c count; i++) show(s[i]);\n}\n\nvoid enter() {\n    string depts[] = {\"Computer\", \"Software\", \"ENTC\", \"Mechanical\", \"Design\"};\n    cout \u003c\u003c \"Number of students: \";\n    cin \u003e\u003e n;\n    for (int i = 0; i \u003c n; i++) {\n        int d;\n        cout \u003c\u003c \"\\nStudent \" \u003c\u003c i + 1 \u003c\u003c \"\\nRoll no: \";  cin \u003e\u003e s[i].roll;\n        cout \u003c\u003c \"Name: \";                                 cin \u003e\u003e s[i].name;\n        cout \u003c\u003c \"SGPA: \";                                 cin \u003e\u003e s[i].sgpa;\n        cout \u003c\u003c \"Department (1.Computer 2.Software 3.ENTC 4.Mechanical 5.Design): \";\n        cin \u003e\u003e d;\n        if (d \u003c 1 || d \u003e 5) { cout \u003c\u003c \"Invalid, using Computer\\n\"; d = 1; }\n        s[i].dept = depts[d - 1];\n    }\n}\n\nvoid bubbleSortRoll() {\n    for (int i = 0; i \u003c n - 1; i++)\n        for (int j = 0; j \u003c n - 1 - i; j++)\n            if (s[j].roll \u003e s[j + 1].roll) swap(s[j], s[j + 1]);\n}\n\nvoid insertionSortName() {\n    for (int i = 1; i \u003c n; i++) {\n        Student key = s[i];\n        int j = i - 1;\n        while (j \u003e= 0 \u0026\u0026 lower(s[j].name) \u003e lower(key.name)) {\n            s[j + 1] = s[j];\n            j--;\n        }\n        s[j + 1] = key;\n    }\n}\n\nvoid quickSortSgpa(int low, int high) {             // descending order\n    if (low \u003e= high) return;\n    double pivot = s[high].sgpa;\n    int i = low - 1;\n    for (int j = low; j \u003c high; j++)\n        if (s[j].sgpa \u003e= pivot) swap(s[++i], s[j]);\n    swap(s[i + 1], s[high]);\n    quickSortSgpa(low, i);\n    quickSortSgpa(i + 2, high);\n}\n\nvoid linearSearchSgpa() {\n    double x;\n    bool found = false;\n    cout \u003c\u003c \"Enter SGPA to search: \";\n    cin \u003e\u003e x;\n    for (int i = 0; i \u003c n; i++)\n        if (s[i].sgpa == x) { show(s[i]); found = true; }\n    if (!found) cout \u003c\u003c \"No student with that SGPA\\n\";\n}\n\nvoid binarySearchName() {\n    insertionSortName();                            // binary search needs sorted data\n    string key;\n    cout \u003c\u003c \"Enter name to search: \";\n    cin \u003e\u003e key;\n    key = lower(key);\n    int low = 0, high = n - 1;\n    while (low \u003c= high) {\n        int mid = (low + high) / 2;\n        string cur = lower(s[mid].name);\n        if (cur == key) { show(s[mid]); return; }\n        if (cur \u003c key) low = mid + 1; else high = mid - 1;\n    }\n    cout \u003c\u003c \"No student with that name\\n\";\n}\n\nvoid fibonacciSearchName() {\n    insertionSortName();                            // data must be sorted by name\n    string key;\n    cout \u003c\u003c \"Enter name to check if student is in Computer department: \";\n    cin \u003e\u003e key;\n    key = lower(key);\n\n    int f2 = 0, f1 = 1, f = 1;                      // f = smallest Fibonacci number \u003e= n\n    while (f \u003c n) { f2 = f1; f1 = f; f = f1 + f2; }\n\n    int offset = -1, found = -1;\n    while (f \u003e 1) {\n        int i = (offset + f2 \u003c n - 1) ? offset + f2 : n - 1;\n        string cur = lower(s[i].name);\n        if (cur \u003c key) { f = f1; f1 = f2; f2 = f - f1; offset = i; }\n        else if (cur \u003e key) { f = f2; f1 = f1 - f2; f2 = f - f1; }\n        else { found = i; break; }\n    }\n    if (found == -1 \u0026\u0026 f1 \u0026\u0026 offset + 1 \u003c n \u0026\u0026 lower(s[offset + 1].name) == key)\n        found = offset + 1;\n\n    if (found == -1) cout \u003c\u003c \"No student found with that name\\n\";\n    else if (s[found].dept == \"Computer\") cout \u003c\u003c s[found].name \u003c\u003c \" belongs to Computer department\\n\";\n    else cout \u003c\u003c s[found].name \u003c\u003c \" does not belong to Computer department\\n\";\n}\n\nint main() {\n    enter();\n    int ch;\n    do {\n        cout \u003c\u003c \"\\n1.Display\\n2.Sort by roll no (bubble)\\n3.Sort by name (insertion)\\n\"\n             \u003c\u003c \"4.Top 10 by SGPA (quick sort)\\n5.Search by SGPA (linear)\\n\"\n             \u003c\u003c \"6.Search by name (binary)\\n7.Is student in Computer dept? (Fibonacci)\\n8.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        switch (ch) {\n            case 1: display(n); break;\n            case 2: bubbleSortRoll(); display(n); break;\n            case 3: insertionSortName(); display(n); break;\n            case 4: quickSortSgpa(0, n - 1); display(n \u003c 10 ? n : 10); break;\n            case 5: linearSearchSgpa(); break;\n            case 6: binarySearchName(); break;\n            case 7: fibonacciSearchName(); break;\n        }\n    } while (ch != 8);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\n1. Read n students: roll no, name, SGPA, department (stored in an array of structures).\n2. Show the menu and run the chosen operation until Exit.\n\nBUBBLE SORT (roll no): repeat n-1 passes; in each pass compare neighbours and swap if roll[j] \u003e roll[j+1]. The largest goes to the end each pass.\n\nINSERTION SORT (name): for i = 1 to n-1: key = s[i]; shift all earlier names greater than key one place right; put key in the gap.\n\nQUICK SORT (SGPA, descending): choose last element as pivot; move all elements with SGPA \u003e= pivot to the left part; put the pivot after them; sort the left and right parts recursively. Then print the first 10 students (top 10).\n\nLINEAR SEARCH (SGPA): compare the SGPA with every student; print every match; if none, print \"not found\".\n\nBINARY SEARCH (name): sort by name first. low = 0, high = n-1. While low \u003c= high: mid = (low+high)/2; if name equals the key, found; if name \u003c key, low = mid+1; else high = mid-1.\n\nFIBONACCI SEARCH (name, check Computer department): sort by name first. Find the smallest Fibonacci number f \u003e= n (with the two before it, f1 and f2). offset = -1.\n   While f \u003e 1: i = min(offset + f2, n-1).\n      If name[i] \u003c key: move one Fibonacci step down (f = f1, f1 = f2, f2 = f - f1) and offset = i.\n      If name[i] \u003e key: move two steps down (f = f2, f1 = f1 - f2, f2 = f - f1).\n      Else found at i.\n   Finally check element offset+1. If found, print whether department == \"Computer\".\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It stores student records (roll no, name, SGPA, department) and demonstrates five classic algorithms on them: three sorts and three searches.\n\nHOW IT WORKS:\n- lower() converts a name to lowercase so sorting and searching ignore capital letters.\n- Bubble sort and insertion sort are simple O(n^2) sorts; quick sort is faster on average (O(n log n)) and here it orders by SGPA from highest to lowest, so the first 10 records are the toppers.\n- Linear search checks every record (works on unsorted data and finds all equal SGPAs).\n- Binary search halves the range each time but needs data sorted by name, so the program sorts first.\n- Fibonacci search is like binary search but splits the array with Fibonacci numbers using only addition/subtraction; it is used to check whether a named student belongs to the Computer department.\n*/\n"}, {"num": "11a", "title": "Hashing Chaining", "file": "Practical_11a_Hashing_Chaining", "code": "// Practical 11a: Hash table with chaining (array of linked lists), hash = key % 10\n#include \u003ciostream\u003e\nusing namespace std;\n\nconst int SIZE = 10;\n\nstruct Node {\n    int data;\n    Node *next;\n};\n\nNode *table[SIZE];          // all heads are NULL at start (global)\n\nvoid insert() {\n    int key;\n    cout \u003c\u003c \"Enter value to insert: \";\n    cin \u003e\u003e key;\n    Node *p = new Node;\n    p-\u003edata = key;\n    p-\u003enext = NULL;\n    int i = key % SIZE;\n    if (table[i] == NULL) table[i] = p;\n    else {\n        Node *t = table[i];\n        while (t-\u003enext != NULL) t = t-\u003enext;\n        t-\u003enext = p;\n    }\n}\n\nvoid search() {\n    int key;\n    cout \u003c\u003c \"Enter value to search: \";\n    cin \u003e\u003e key;\n    for (Node *p = table[key % SIZE]; p != NULL; p = p-\u003enext)\n        if (p-\u003edata == key) { cout \u003c\u003c \"Found\\n\"; return; }\n    cout \u003c\u003c \"Not found\\n\";\n}\n\nvoid del() {\n    int key;\n    cout \u003c\u003c \"Enter value to delete: \";\n    cin \u003e\u003e key;\n    int i = key % SIZE;\n    Node *prev = NULL, *p = table[i];\n    while (p != NULL \u0026\u0026 p-\u003edata != key) { prev = p; p = p-\u003enext; }\n    if (p == NULL) { cout \u003c\u003c \"Not found\\n\"; return; }\n    if (prev == NULL) table[i] = p-\u003enext; else prev-\u003enext = p-\u003enext;\n    delete p;\n    cout \u003c\u003c \"Deleted\\n\";\n}\n\nvoid display() {\n    for (int i = 0; i \u003c SIZE; i++) {\n        cout \u003c\u003c i \u003c\u003c \": \";\n        for (Node *p = table[i]; p != NULL; p = p-\u003enext) cout \u003c\u003c p-\u003edata \u003c\u003c \" -\u003e \";\n        cout \u003c\u003c \"NULL\\n\";\n    }\n}\n\nint main() {\n    int ch;\n    do {\n        cout \u003c\u003c \"\\n1.Insert 2.Display 3.Search 4.Delete 5.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch == 1) insert();\n        else if (ch == 2) display();\n        else if (ch == 3) search();\n        else if (ch == 4) del();\n    } while (ch != 5);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\nHash function: index = key % 10. Table = array of 10 linked-list heads, all NULL at the start.\n\nINSERT: read key; i = key % 10; make a new node. If table[i] is NULL, table[i] = node; else go to the last node of that list and attach the new node there.\nSEARCH: read key; i = key % 10; walk through the list table[i]; if a node has data == key print \"found\", else \"not found\".\nDELETE: read key; i = key % 10; search the list keeping a prev pointer. If not found, print message. If it is the first node, table[i] = node-\u003enext; else prev-\u003enext = node-\u003enext. Free the node.\nDISPLAY: for i = 0 to 9 print all values in the list table[i] followed by NULL.\nMENU: 1.Insert 2.Display 3.Search 4.Delete 5.Exit. Repeat until 5.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It is a hash table that resolves collisions by chaining. Keys that give the same index are stored together in a linked list at that index.\n\nHOW IT WORKS:\n- The hash function key % 10 decides in which of the 10 slots a key goes. For example 21, 31 and 11 all go to slot 1, so slot 1 holds 21 -\u003e 31 -\u003e 11.\n- Because each slot is a linked list, a collision is not a problem: the new key is just added to the list.\n- Search and delete only look at the one list the key hashes to, so they are fast when the lists are short.\n- Deleting handles the first node specially, because then the table entry itself must change.\n*/\n"}, {"num": "11b", "title": "Hashing Linear Probing", "file": "Practical_11b_Hashing_Linear_Probing", "code": "// Practical 11b: Hashing with linear probing\n// 1. Without replacement   2. With replacement   3. Student roll numbers\n#include \u003ciostream\u003e\nusing namespace std;\n\nint table[100];\n\nvoid clearTable(int n) {\n    for (int i = 0; i \u003c n; i++) table[i] = -1;      // -1 means empty\n}\n\n// Next empty slot after position i (circular)\nint nextFree(int i, int n) {\n    int j = (i + 1) % n;\n    while (table[j] != -1) j = (j + 1) % n;\n    return j;\n}\n\nvoid insertWithout(int key, int n) {\n    int i = key % n;\n    if (table[i] != -1) i = nextFree(i, n);\n    table[i] = key;\n}\n\nvoid insertWith(int key, int n) {\n    int i = key % n;\n    if (table[i] == -1) { table[i] = key; return; }\n\n    int other = table[i];\n    if (other % n != i) {                           // occupant does not belong here\n        table[nextFree(i, n)] = other;              // move it to a free slot\n        table[i] = key;                             // put new key in its own position\n    } else\n        table[nextFree(i, n)] = key;                // occupant belongs here, so probe\n}\n\nvoid run(int mode, int n) {\n    clearTable(n);\n    int key;\n    cout \u003c\u003c \"Enter \" \u003c\u003c n \u003c\u003c \" elements:\\n\";\n    for (int i = 0; i \u003c n; i++) {\n        cin \u003e\u003e key;\n        if (mode == 2) insertWith(key, n); else insertWithout(key, n);\n    }\n    cout \u003c\u003c \"Hash table:\\n\";\n    for (int i = 0; i \u003c n; i++) cout \u003c\u003c i \u003c\u003c \" : \" \u003c\u003c table[i] \u003c\u003c endl;\n}\n\nint main() {\n    int ch, n;\n    do {\n        cout \u003c\u003c \"\\n1.Linear probing without replacement\"\n             \u003c\u003c \"\\n2.Linear probing with replacement\"\n             \u003c\u003c \"\\n3.Store roll numbers of students\"\n             \u003c\u003c \"\\n4.Exit\\nChoice: \";\n        cin \u003e\u003e ch;\n        if (ch \u003e= 1 \u0026\u0026 ch \u003c= 3) {\n            cout \u003c\u003c (ch == 3 ? \"Number of students (= table size): \" : \"Table size: \");\n            cin \u003e\u003e n;\n            run(ch, n);\n        }\n    } while (ch != 4);\n    return 0;\n}\n\n\n/*\n==================== ALGORITHM ====================\nHash function: index = key % n (n = table size). Empty slot = -1. nextFree(i): move to i+1, i+2, ... (wrapping around to 0 at the end) until an empty slot is found.\n\nLINEAR PROBING WITHOUT REPLACEMENT:\n1. i = key % n.\n2. If table[i] is empty, store the key there.\n3. Else find the next free slot after i (wrap around) and store the key there.\n\nLINEAR PROBING WITH REPLACEMENT:\n1. i = key % n. If table[i] is empty, store the key there.\n2. Else let other = table[i]. Find the home position of other (other % n).\n3. If the home of 'other' is NOT i (it is only a guest here): move 'other' to the next free slot and store the new key at i.\n4. If the home of 'other' is i: store the new key in the next free slot.\n\nSTUDENT ROLL NUMBERS: read the roll numbers and insert them with the same method; print the table.\n\nMAIN: Show menu 1.Without replacement 2.With replacement 3.Roll numbers 4.Exit. Read the table size, read the elements, insert them one by one and print the table.\n\n==================== EXPLANATION ====================\nWHAT IT DOES: It shows open-addressing hashing with linear probing. When the slot of a key is already taken (collision), the program searches the next slots one by one until a free slot is found.\n\nHOW IT WORKS:\n- table[] is an int array; -1 means \"empty\".\n- Without replacement: the old key stays where it is and the new key simply goes to the next free slot.\n- With replacement: if the key already sitting in the slot does not really belong there (its own hash is a different index), that old key is moved away and the new key takes its correct home slot. This keeps keys closer to their home positions and makes searching faster.\n- nextFree() uses (j + 1) % n to wrap around the end of the table.\n- Example (size 5): 12 25 15 5 7 -\u003e slots 0:25 1:15 2:12 3:5 4:7.\n- Option 3 uses the same table to store the roll numbers of students.\n*/\n"}]</script>
+<main id="grid"></main>
 <script>
-var items = JSON.parse(document.getElementById('data').textContent);
-var list = document.getElementById('list');
+const P = [];
+const add = (title, desc, code, algo, expl) => P.push({title, desc, code, algo, expl});
 
-function copyText(text, btn){
-  var ok = function(){
-    var old = btn.textContent;
-    btn.textContent = 'Copied!'; btn.classList.add('done');
-    setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1500);
-  };
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(ok, function(){ fallback(); });
-  } else fallback();
-  function fallback(){
-    var t = document.createElement('textarea');
-    t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
-    document.body.appendChild(t); t.select();
-    try { document.execCommand('copy'); ok(); } catch(e) { alert('Copy failed, please select the code and copy manually.'); }
-    document.body.removeChild(t);
+add("Practical 1 - Aadhar / Customer Management", "Class with array of objects: insert, display, update, delete.", String.raw`#include <iostream>
+using namespace std;
+class Customer {
+  int id; string name, email, aadhar, mobile;
+public:
+  void getdata() {
+    cout << "Enter id, name, email, aadhar, mobile: ";
+    cin >> id >> name >> email >> aadhar >> mobile;
+  }
+  void putdata() {
+    cout << id << " | " << name << " | " << email << " | " << aadhar << " | " << mobile << endl;
+  }
+  int getId() { return id; }
+  void update() {
+    int ch;
+    cout << "1.Name 2.Email 3.Aadhar 4.Mobile: ";
+    cin >> ch;
+    if (ch == 1) cin >> name;
+    else if (ch == 2) cin >> email;
+    else if (ch == 3) cin >> aadhar;
+    else if (ch == 4) cin >> mobile;
+  }
+};
+int main() {
+  Customer c[50];
+  int n, ch, id;
+  cout << "How many customers? ";
+  cin >> n;
+  for (int i = 0; i < n; i++) c[i].getdata();
+  do {
+    cout << "\n1.Insert 2.Display 3.Update 4.Delete 5.Exit: ";
+    cin >> ch;
+    if (ch == 1) { c[n].getdata(); n++; }
+    else if (ch == 2) { for (int i = 0; i < n; i++) c[i].putdata(); }
+    else if (ch == 3 || ch == 4) {
+      cout << "Enter customer id: ";
+      cin >> id;
+      for (int i = 0; i < n; i++) {
+        if (c[i].getId() == id) {
+          if (ch == 3) c[i].update();
+          else { for (int j = i; j < n - 1; j++) c[j] = c[j + 1]; n--; }
+          break;
+        }
+      }
+    }
+  } while (ch != 5);
+  return 0;
+}`, `Step 1: Make a class Customer with private data: id, name, email, aadhar, mobile.
+Step 2: In main(), make an array of objects: Customer c[50].
+Step 3: Read n (number of customers) and call c[i].getdata() for i = 0 to n-1.
+Step 4: Repeat a menu: 1.Insert 2.Display 3.Update 4.Delete 5.Exit.
+Step 5 (Insert): call c[n].getdata() to fill the next free place, then n = n + 1.
+Step 6 (Display): for i = 0 to n-1 call c[i].putdata().
+Step 7 (Update): read the id. Loop over the array and find the object whose getId() equals it.
+        Call update() on that object. update() asks which field to change and reads the new value.
+Step 8 (Delete): read the id and find its index i.
+        For j = i to n-2 do c[j] = c[j+1] (shift left). Then n = n - 1.
+Step 9: Stop when the user selects 5.`, `WHAT IS USED
+One class (Customer) and an array of its objects. The data members are private, so only the member functions can use them. This is called encapsulation.
+
+FUNCTIONS
+getdata()  - takes input of all five fields of one customer.
+putdata()  - prints one customer on one line.
+getId()    - returns the private id so main() can compare it while searching.
+update()   - shows a small menu and changes only the chosen field.
+main()     - owns the array, the menu loop, and the insert / delete logic.
+
+LOGIC
+Searching is a simple for loop that compares the entered id with getId().
+An array cannot have a hole in it. So after deleting, every later record is copied one place to the left and n is reduced by 1.
+Insert is easy because c[n] is always the first empty place.
+The do-while loop keeps showing the menu until the user chooses Exit.`);
+
+add("Practical 1 - Book Store Transactions", "Class book_store: read, display, update, delete, insert.", String.raw`#include <iostream>
+using namespace std;
+class book_store {
+  int id, price;
+  string customer, book, author, date;
+public:
+  void read(int i) {
+    id = i;
+    cout << "Enter customer, book, author, price, date: ";
+    cin >> customer >> book >> author >> price >> date;
+  }
+  void display() {
+    cout << id << " | " << customer << " | " << book << " | " << author
+         << " | " << price << " | " << date << endl;
+  }
+  void update() {
+    int ch;
+    cout << "1.Customer 2.Book 3.Author 4.Price 5.Date: ";
+    cin >> ch;
+    if (ch == 1) cin >> customer;
+    else if (ch == 2) cin >> book;
+    else if (ch == 3) cin >> author;
+    else if (ch == 4) cin >> price;
+    else if (ch == 5) cin >> date;
+    else cout << "Wrong choice\n";
+  }
+  void setId(int i) { id = i; }
+};
+int main() {
+  book_store t[100];
+  int n, ch, id;
+  cout << "Number of transactions: ";
+  cin >> n;
+  for (int i = 0; i < n; i++) t[i].read(i);
+  do {
+    cout << "\n1.Display 2.Update 3.Delete 4.Insert 5.Exit: ";
+    cin >> ch;
+    if (ch == 1) { for (int i = 0; i < n; i++) t[i].display(); }
+    else if (ch == 2 || ch == 3) {
+      cout << "Enter transaction id: ";
+      cin >> id;
+      if (id < 0 || id >= n) { cout << "Wrong id\n"; continue; }
+      if (ch == 2) t[id].update();
+      else {
+        for (int i = id; i < n - 1; i++) { t[i] = t[i + 1]; t[i].setId(i); }
+        n--;
+      }
+    }
+    else if (ch == 4) { t[n].read(n); n++; }
+  } while (ch != 5);
+  return 0;
+}`, `Step 1: Make a class book_store with data: id, customer name, book name, author name, price, date.
+Step 2: Make an array of objects: book_store t[100]. Read n (number of transactions).
+Step 3: For i = 0 to n-1 call t[i].read(i). The index i is stored as the transaction id.
+Step 4: Repeat a menu: 1.Display 2.Update 3.Delete 4.Insert 5.Exit.
+Step 5 (Display): call display() of every object from 0 to n-1.
+Step 6 (Update): read an id. If id < 0 or id >= n print "Wrong id".
+        Otherwise call t[id].update(), which asks the field number and reads the new value.
+Step 7 (Delete): read an id and check the range.
+        For i = id to n-2 copy t[i+1] into t[i] and set its id again using setId(i). Then n = n - 1.
+Step 8 (Insert): call t[n].read(n) and then n = n + 1.
+Step 9: Stop when the user selects 5.`, `WHAT IS USED
+One class (book_store) and an array of objects, one object per purchase. The array index is used as the transaction id, so no separate searching is needed.
+
+FUNCTIONS
+read(i)    - sets the id to i and reads customer, book, author, price and date.
+display()  - prints one transaction.
+update()   - asks which of the 5 fields to change and reads only that field.
+setId(i)   - changes the id (needed after a delete because records move).
+main()     - menu loop, range checking, delete and insert logic.
+
+LOGIC
+Because id = index, update and delete can go directly to t[id].
+When a record is deleted, all the records after it move one place left. Their ids must also move by one, so setId(i) is called for each of them.
+The old goto jumps are replaced by a do-while loop; "continue" is used to return to the menu after a wrong id.`);
+
+add("Practical 2 (first) - Sparse Matrix: Add, Transpose, Fast Transpose, Multiply", "Triplet form (row, col, value) with class Sparse.", String.raw`#include <iostream>
+using namespace std;
+class Sparse {
+  int a[10][10], r, c;
+public:
+  int b[50][3];                       // row 0 = rows, cols, count
+  void read() {
+    cout << "Rows and columns: ";
+    cin >> r >> c;
+    cout << "Enter " << r * c << " elements: ";
+    for (int i = 0; i < r; i++)
+      for (int j = 0; j < c; j++) cin >> a[i][j];
+  }
+  void convert() {
+    int k = 1;
+    for (int i = 0; i < r; i++)
+      for (int j = 0; j < c; j++)
+        if (a[i][j] != 0) { b[k][0] = i; b[k][1] = j; b[k][2] = a[i][j]; k++; }
+    b[0][0] = r; b[0][1] = c; b[0][2] = k - 1;
+  }
+  void display() {
+    for (int i = 0; i <= b[0][2]; i++)
+      cout << b[i][0] << "\t" << b[i][1] << "\t" << b[i][2] << endl;
+  }
+  void add(Sparse &x, Sparse &y) {
+    int i = 1, j = 1, k = 1;
+    while (i <= x.b[0][2] || j <= y.b[0][2]) {
+      int p1 = (i <= x.b[0][2]) ? x.b[i][0] * 100 + x.b[i][1] : 99999;
+      int p2 = (j <= y.b[0][2]) ? y.b[j][0] * 100 + y.b[j][1] : 99999;
+      if (p1 == p2) {
+        b[k][0] = x.b[i][0]; b[k][1] = x.b[i][1]; b[k][2] = x.b[i][2] + y.b[j][2]; i++; j++;
+      } else if (p1 < p2) {
+        b[k][0] = x.b[i][0]; b[k][1] = x.b[i][1]; b[k][2] = x.b[i][2]; i++;
+      } else {
+        b[k][0] = y.b[j][0]; b[k][1] = y.b[j][1]; b[k][2] = y.b[j][2]; j++;
+      }
+      k++;
+    }
+    b[0][0] = x.b[0][0]; b[0][1] = x.b[0][1]; b[0][2] = k - 1;
+  }
+  void transpose(Sparse &x) {
+    int k = 1;
+    for (int col = 0; col < x.b[0][1]; col++)
+      for (int i = 1; i <= x.b[0][2]; i++)
+        if (x.b[i][1] == col) { b[k][0] = col; b[k][1] = x.b[i][0]; b[k][2] = x.b[i][2]; k++; }
+    b[0][0] = x.b[0][1]; b[0][1] = x.b[0][0]; b[0][2] = x.b[0][2];
+  }
+  void fast_transpose(Sparse &x) {
+    int total[10] = {0}, index[11];
+    for (int i = 1; i <= x.b[0][2]; i++) total[x.b[i][1]]++;
+    index[0] = 1;
+    for (int i = 1; i <= x.b[0][1]; i++) index[i] = index[i - 1] + total[i - 1];
+    for (int i = 1; i <= x.b[0][2]; i++) {
+      int pos = index[x.b[i][1]]++;
+      b[pos][0] = x.b[i][1]; b[pos][1] = x.b[i][0]; b[pos][2] = x.b[i][2];
+    }
+    b[0][0] = x.b[0][1]; b[0][1] = x.b[0][0]; b[0][2] = x.b[0][2];
+  }
+  void multiply(Sparse &x, Sparse &y) {
+    int res[10][10] = {0}, k = 1;
+    for (int i = 1; i <= x.b[0][2]; i++)
+      for (int j = 1; j <= y.b[0][2]; j++)
+        if (x.b[i][1] == y.b[j][0]) res[x.b[i][0]][y.b[j][1]] += x.b[i][2] * y.b[j][2];
+    for (int i = 0; i < x.b[0][0]; i++)
+      for (int j = 0; j < y.b[0][1]; j++)
+        if (res[i][j] != 0) { b[k][0] = i; b[k][1] = j; b[k][2] = res[i][j]; k++; }
+    b[0][0] = x.b[0][0]; b[0][1] = y.b[0][1]; b[0][2] = k - 1;
+  }
+  int rows() { return r; }
+  int cols() { return c; }
+};
+int main() {
+  Sparse S1, S2, S3;
+  cout << "First matrix\n";  S1.read(); S1.convert();
+  cout << "Second matrix\n"; S2.read(); S2.convert();
+  int ch;
+  cout << "1.Add 2.Transpose 3.Multiply 4.Fast Transpose: ";
+  cin >> ch;
+  if (ch == 1) {
+    if (S1.rows() != S2.rows() || S1.cols() != S2.cols()) cout << "Not possible\n";
+    else { S3.add(S1, S2); S3.display(); }
+  } else if (ch == 2) { S3.transpose(S1); S3.display(); }
+  else if (ch == 3) {
+    if (S1.cols() != S2.rows()) cout << "Not possible\n";
+    else { S3.multiply(S1, S2); S3.display(); }
+  } else if (ch == 4) { S3.fast_transpose(S1); S3.display(); }
+  return 0;
+}`, `Step 1: A sparse matrix has mostly zeros, so we store only non-zero items as triplets (row, column, value).
+Step 2: Row 0 of the triplet array b holds (total rows, total columns, number of non-zero items).
+Step 3: read() takes the normal matrix. convert() scans it and writes every non-zero item into b.
+Step 4: ADD (add):
+        Use i for the first list and j for the second list. Make a position key = row*100 + column.
+        If both keys are equal, add the two values. If one key is smaller, copy that item. Move the pointer(s).
+        When one list ends the key is set to a very big number, so the remaining items of the other list are copied.
+Step 5: SIMPLE TRANSPOSE (transpose): for every column number col = 0.. cols-1, scan all items.
+        Whenever an item has this column, write (col, row, value) in the result.
+Step 6: FAST TRANSPOSE (fast_transpose):
+        a) total[c] = how many items are in column c.
+        b) index[c] = the position in the result where the first item of column c will go.
+        c) For each item, put it at index[col] and then increase index[col].
+Step 7: MULTIPLY (multiply): check columns of A = rows of B. For every pair of items with A.col == B.row,
+        add A.value * B.value into res[A.row][B.col]. Then write the non-zero values of res into triplets.
+Step 8: display() prints the triplet table.`, `WHAT IS USED
+A class Sparse with the normal 2D array a[][] and the triplet array b[][3]. The result of every operation is stored in another Sparse object (S3), so the functions take the input matrices as references (Sparse &x).
+
+FUNCTIONS
+read()           - reads rows, columns and all elements.
+convert()        - changes the normal matrix into the (row, col, value) form.
+display()        - prints the triplet table.
+add(x, y)        - adds two sparse matrices (needs equal size).
+transpose(x)     - slow method: one pass over all items for each column.
+fast_transpose(x)- fast method: counts items per column and places each item directly.
+multiply(x, y)   - multiplies two sparse matrices.
+rows(), cols()   - return the size so main() can check whether add / multiply is possible.
+
+LOGIC
+Triplets are kept in row-wise order, so two lists can be merged like in merge sort. That is why add() only needs one pass.
+Fast transpose is faster because it never searches. It first finds where each column should start and then drops every item in its final place.
+For multiplication the original code needed sorting and removing duplicates. Here the sums are collected directly in a small result table, which is easier to follow.`);
+
+add("Practical 2 (second) - Sparse Matrix with Dense + Triplet Forms", "Class sparse_matrix: simple/fast transpose, add, multiply.", String.raw`#include <iostream>
+using namespace std;
+class sparse_matrix {
+  int rows, cols, nz;
+public:
+  int mat[10][10];
+  int sp[50][3];
+  void read(int r, int c) {
+    rows = r; cols = c; nz = 0;
+    cout << "Enter " << r * c << " elements: ";
+    for (int i = 0; i < r; i++)
+      for (int j = 0; j < c; j++) cin >> mat[i][j];
+    makeSparse();
+  }
+  void makeSparse() {
+    nz = 0;
+    for (int i = 0; i < rows; i++)
+      for (int j = 0; j < cols; j++)
+        if (mat[i][j] != 0) { nz++; sp[nz][0] = i; sp[nz][1] = j; sp[nz][2] = mat[i][j]; }
+    sp[0][0] = rows; sp[0][1] = cols; sp[0][2] = nz;
+  }
+  void setDense(int m[10][10], int r, int c) {
+    rows = r; cols = c;
+    for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) mat[i][j] = m[i][j];
+    makeSparse();
+  }
+  void display() {
+    for (int i = 0; i <= nz; i++)
+      cout << sp[i][0] << " " << sp[i][1] << " " << sp[i][2] << endl;
+  }
+  void simple_transpose() {
+    cout << cols << " " << rows << " " << nz << endl;
+    for (int j = 0; j < cols; j++)
+      for (int k = 1; k <= nz; k++)
+        if (sp[k][1] == j) cout << sp[k][1] << " " << sp[k][0] << " " << sp[k][2] << endl;
+  }
+  void fast_transpose() {
+    int freq[10] = {0}, index[10], t[50][3];
+    for (int i = 1; i <= nz; i++) freq[sp[i][1]]++;
+    index[0] = 1;
+    for (int i = 1; i < cols; i++) index[i] = index[i - 1] + freq[i - 1];
+    for (int i = 1; i <= nz; i++) {
+      int p = index[sp[i][1]]++;
+      t[p][0] = sp[i][1]; t[p][1] = sp[i][0]; t[p][2] = sp[i][2];
+    }
+    cout << cols << " " << rows << " " << nz << endl;
+    for (int i = 1; i <= nz; i++) cout << t[i][0] << " " << t[i][1] << " " << t[i][2] << endl;
+  }
+  void add(sparse_matrix &B) {
+    int s[10][10];
+    for (int i = 0; i < rows; i++)
+      for (int j = 0; j < cols; j++) s[i][j] = mat[i][j] + B.mat[i][j];
+    sparse_matrix C; C.setDense(s, rows, cols); C.display();
+  }
+  void multiply(sparse_matrix &B) {
+    int m[10][10] = {0};
+    for (int i = 1; i <= nz; i++)
+      for (int j = 1; j <= B.nz; j++)
+        if (sp[i][1] == B.sp[j][0]) m[sp[i][0]][B.sp[j][1]] += sp[i][2] * B.sp[j][2];
+    sparse_matrix C; C.setDense(m, rows, B.cols); C.display();
+  }
+  int getRows() { return rows; }
+  int getCols() { return cols; }
+};
+int main() {
+  sparse_matrix A, B;
+  int r, c, ch;
+  cout << "Rows and columns of A: ";
+  cin >> r >> c;
+  A.read(r, c);
+  A.display();
+  do {
+    cout << "\n1.Transpose 2.Fast transpose 3.Add 4.Multiply 5.Exit: ";
+    cin >> ch;
+    if (ch == 1) A.simple_transpose();
+    else if (ch == 2) A.fast_transpose();
+    else if (ch == 3 || ch == 4) {
+      int r2, c2;
+      cout << "Rows and columns of B: ";
+      cin >> r2 >> c2;
+      bool ok = (ch == 3) ? (r2 == A.getRows() && c2 == A.getCols()) : (A.getCols() == r2);
+      if (!ok) { cout << "Not possible\n"; continue; }
+      B.read(r2, c2);
+      if (ch == 3) A.add(B); else A.multiply(B);
+    }
+  } while (ch != 5);
+  return 0;
+}`, `Step 1: Make a class sparse_matrix which keeps two forms: the normal matrix mat[][] and the triplet form sp[][3].
+Step 2: read(r, c): read all elements into mat. Call makeSparse().
+Step 3: makeSparse(): scan mat; for each non-zero item store (row, col, value) in sp. Row 0 of sp has (rows, cols, count).
+Step 4: setDense(m, r, c): copy a normal matrix m into this object and call makeSparse(). It is used to build result objects.
+Step 5: SIMPLE TRANSPOSE: for each column j, scan all items; if item column == j, print (j, row, value).
+Step 6: FAST TRANSPOSE: freq[] = items per column; index[] = starting position of each column;
+        place each item at index[col] and increase index[col].
+Step 7: ADD: read the size of B. If it is not equal to the size of A, print "Not possible".
+        Otherwise read B, make s = mat + B.mat, build a new object C from s and display it.
+Step 8: MULTIPLY: A.cols must be equal to B.rows. For each item of A and each item of B with A.col == B.row,
+        add the product into m[A.row][B.col]. Build C from m and display it.
+Step 9: Menu loop until Exit.`, `WHAT IS USED
+One class that stores the matrix in two ways. The normal array makes addition easy, and the triplet array saves memory and is used for transpose and for printing.
+
+FUNCTIONS
+read(r, c)          - input the matrix and build the sparse form.
+makeSparse()        - converts mat[][] to sp[][3].
+setDense(m, r, c)   - loads a ready matrix into an object (used for the answers of add and multiply).
+display()           - prints the triplet table.
+simple_transpose()  - transpose using a search for each column.
+fast_transpose()    - transpose using the counting method.
+add(B), multiply(B) - the second matrix B is passed as an object reference.
+getRows(), getCols()- let main() check the sizes before add / multiply.
+
+LOGIC
+A matrix can be added only when both have the same rows and columns. It can be multiplied only when columns of A = rows of B. The program checks this first.
+In fast transpose, index[] tells where the first item of every column goes in the result. Each item is placed once, so no searching is needed.
+The result of add and multiply is first made as a normal matrix and then converted, so the answer is automatically in triplet form.`);
+
+add("Practical 3 (first) - Placement Information (Linked List)", "Singly linked list: create, insert, delete, search, update, sort, reverse.", String.raw`#include <iostream>
+using namespace std;
+class Node {
+public:
+  int rollno; string name; long long prn; bool placed;
+  Node *next;
+};
+class sll {
+  Node *head;
+  Node* readNode() {
+    Node *t = new Node;
+    cout << "Roll no, name, PRN, placed(0/1): ";
+    cin >> t->rollno >> t->name >> t->prn >> t->placed;
+    t->next = NULL;
+    return t;
+  }
+public:
+  sll() { head = NULL; }
+  void create() {
+    char ch;
+    do {
+      Node *t = readNode();
+      if (!head) head = t;
+      else { Node *p = head; while (p->next) p = p->next; p->next = t; }
+      cout << "Add more? (y/n): ";
+      cin >> ch;
+    } while (ch == 'y');
+  }
+  void display() {
+    for (Node *p = head; p; p = p->next)
+      cout << p->rollno << " " << p->name << " " << p->prn << " " << p->placed << endl;
+  }
+  Node* find(int r) {
+    Node *p = head;
+    while (p && p->rollno != r) p = p->next;
+    return p;
+  }
+  void insert() {
+    int ch, pos = 1;
+    cout << "1.Begin 2.End 3.Position: ";
+    cin >> ch;
+    if (ch == 3) { cout << "Position: "; cin >> pos; }
+    Node *t = readNode();
+    if (ch == 1 || !head || pos == 1 && ch == 3) { t->next = head; head = t; return; }
+    Node *p = head;
+    if (ch == 2) while (p->next) p = p->next;
+    else for (int i = 1; i < pos - 1 && p->next; i++) p = p->next;
+    t->next = p->next; p->next = t;
+  }
+  void search() {
+    int r; cout << "Roll no: "; cin >> r;
+    Node *p = find(r);
+    if (p) cout << "Found: " << p->name << " " << p->prn << " " << p->placed << endl;
+    else cout << "Not found\n";
+  }
+  void update() {
+    int r, ch;
+    cout << "Roll no: "; cin >> r;
+    Node *p = find(r);
+    if (!p) { cout << "Not found\n"; return; }
+    cout << "1.Roll 2.Name 3.PRN 4.Placed: ";
+    cin >> ch;
+    if (ch == 1) cin >> p->rollno;
+    else if (ch == 2) cin >> p->name;
+    else if (ch == 3) cin >> p->prn;
+    else if (ch == 4) cin >> p->placed;
+  }
+  void del() {
+    int ch, x = 0;
+    if (!head) return;
+    cout << "1.First 2.Last 3.By roll no: ";
+    cin >> ch;
+    if (ch == 1) { Node *t = head; head = head->next; delete t; return; }
+    if (ch == 3) { cout << "Roll no: "; cin >> x; }
+    Node *p = head, *prev = NULL;
+    while (p->next && (ch == 2 || p->rollno != x)) { prev = p; p = p->next; }
+    if (ch == 3 && p->rollno != x) { cout << "Not found\n"; return; }
+    if (prev) prev->next = p->next; else head = p->next;
+    delete p;
+  }
+  void sort() {
+    for (Node *p = head; p; p = p->next)
+      for (Node *s = p->next; s; s = s->next)
+        if (p->rollno > s->rollno) {
+          swap(p->rollno, s->rollno); swap(p->name, s->name);
+          swap(p->prn, s->prn); swap(p->placed, s->placed);
+        }
+  }
+  void reverse() {
+    Node *prev = NULL, *cur = head, *nxt;
+    while (cur) { nxt = cur->next; cur->next = prev; prev = cur; cur = nxt; }
+    head = prev;
+  }
+};
+int main() {
+  sll l; int ch;
+  l.create();
+  do {
+    cout << "\n1.Display 2.Insert 3.Reverse 4.Search 5.Update 6.Sort 7.Delete 8.Exit: ";
+    cin >> ch;
+    if (ch == 1) l.display();
+    else if (ch == 2) l.insert();
+    else if (ch == 3) l.reverse();
+    else if (ch == 4) l.search();
+    else if (ch == 5) l.update();
+    else if (ch == 6) l.sort();
+    else if (ch == 7) l.del();
+  } while (ch != 8);
+  return 0;
+}`, `Step 1: Make a class Node (rollno, name, prn, placed, next). Make a class sll that holds the pointer head.
+Step 2: readNode(): create a new node, read its 4 values, set next = NULL, return it.
+Step 3: create(): repeat readNode() and attach the node at the end of the list until the user enters n.
+Step 4: display(): start at head and print each node until the pointer becomes NULL.
+Step 5: find(r): start at head and move forward until rollno == r. Return that node (or NULL).
+Step 6: insert(): ask 1.Begin 2.End 3.Position.
+        Begin: t->next = head; head = t.
+        End: go to the last node p and set p->next = t.
+        Position: move p to the (pos-1)th node, then t->next = p->next; p->next = t.
+Step 7: search(): call find(). Print the details or "Not found".
+Step 8: update(): call find(), ask which field, read the new value in that node.
+Step 9: del(): 1.First: head = head->next, delete old head.
+        2.Last or 3.By roll no: walk with p and prev, then prev->next = p->next and delete p.
+        If the first node is removed, head = p->next.
+Step 10: sort(): compare every pair of nodes; if p->rollno > s->rollno swap their data.
+Step 11: reverse(): use prev, cur, nxt. nxt = cur->next; cur->next = prev; prev = cur; cur = nxt. At the end head = prev.`, `WHAT IS USED
+A singly linked list. Every node stores one student and the address of the next node. The class sll hides the head pointer and gives member functions to work on the list.
+
+FUNCTIONS
+readNode() - reads one student into a new node (used by create and insert, so the code is not repeated).
+create()   - builds the list by adding nodes at the end.
+display()  - traverses and prints.
+find(r)    - searches the list by roll number and returns the node address.
+insert()   - adds at the beginning, at the end or at any position.
+search()   - shows the details of a student.
+update()   - changes one field of a student.
+del()      - deletes the first, last or a particular roll number.
+sort()     - arranges the list by roll number.
+reverse()  - reverses the direction of all links.
+
+LOGIC
+Inserting or deleting in a linked list only changes pointers, no shifting like an array.
+For deletion we need the previous node, because it has to point to the node after the deleted one.
+In sort(), data is swapped between nodes (not the nodes themselves), which keeps the pointer work very small.
+In reverse(), each link is turned back one by one, so the old last node becomes the new head.`);
+
+add("Practical 3 (second) - Student List with CGPA (Linked List)", "Same list operations with name, PRN and CGPA.", String.raw`#include <iostream>
+using namespace std;
+class node {
+public:
+  int id, prn; string name; float cgpa;
+  node *next;
+};
+class SLL {
+  node *head;
+  node* newNode() {
+    node *t = new node;
+    cout << "Roll no, name, PRN, CGPA: ";
+    cin >> t->id >> t->name >> t->prn >> t->cgpa;
+    t->next = NULL;
+    return t;
+  }
+public:
+  SLL() { head = NULL; }
+  void create() {
+    int c = 1;
+    while (c != 0) {
+      node *t = newNode();
+      if (!head) head = t;
+      else { node *p = head; while (p->next) p = p->next; p->next = t; }
+      cout << "Enter 0 to stop, 1 to continue: ";
+      cin >> c;
+    }
+  }
+  void display() {
+    if (!head) cout << "List is empty\n";
+    for (node *p = head; p; p = p->next)
+      cout << p->id << " " << p->name << " " << p->prn << " " << p->cgpa << endl;
+  }
+  node* find(int no) {
+    node *p = head;
+    while (p && p->id != no) p = p->next;
+    return p;
+  }
+  void search() {
+    int no; cout << "Roll no: "; cin >> no;
+    cout << (find(no) ? "Present\n" : "Not present\n");
+  }
+  void update() {
+    int no, c;
+    cout << "Roll no: "; cin >> no;
+    node *p = find(no);
+    if (!p) { cout << "Not present\n"; return; }
+    do {
+      cout << "1.Roll 2.Name 3.PRN 4.CGPA 5.Exit: ";
+      cin >> c;
+      if (c == 1) cin >> p->id;
+      else if (c == 2) cin >> p->name;
+      else if (c == 3) cin >> p->prn;
+      else if (c == 4) cin >> p->cgpa;
+    } while (c != 5);
+  }
+  void insert() {
+    int ch, pos = 1;
+    cout << "1.Beginning 2.End 3.Position 4.After a roll no: ";
+    cin >> ch;
+    node *p = head;
+    if (ch == 3) { cout << "Position: "; cin >> pos; }
+    if (ch == 4) {
+      int no; cout << "After roll no: "; cin >> no;
+      p = find(no);
+      if (!p) { cout << "Not present\n"; return; }
+    }
+    node *t = newNode();
+    if (ch == 1 || !head || (ch == 3 && pos == 1)) { t->next = head; head = t; return; }
+    if (ch == 2) while (p->next) p = p->next;
+    if (ch == 3) for (int i = 1; i < pos - 1 && p->next; i++) p = p->next;
+    t->next = p->next; p->next = t;
+  }
+  void del() {
+    int ch, x = 0;
+    if (!head) return;
+    cout << "1.First 2.Last 3.Position 4.Roll no: ";
+    cin >> ch;
+    if (ch == 3 || ch == 4) { cout << "Enter position / roll no: "; cin >> x; }
+    node *p = head, *prev = NULL;
+    int i = 1;
+    while (p->next && !(ch == 1) &&
+           !(ch == 3 && i == x) && !(ch == 4 && p->id == x)) { prev = p; p = p->next; i++; }
+    if (ch == 4 && p->id != x) { cout << "Not present\n"; return; }
+    if (prev) prev->next = p->next; else head = p->next;
+    delete p;
+  }
+  void sort() {
+    for (node *p = head; p; p = p->next)
+      for (node *s = p->next; s; s = s->next)
+        if (p->id > s->id) {
+          swap(p->id, s->id); swap(p->name, s->name);
+          swap(p->prn, s->prn); swap(p->cgpa, s->cgpa);
+        }
+  }
+  void rev() {
+    node *prev = NULL, *cur = head, *nxt;
+    while (cur) { nxt = cur->next; cur->next = prev; prev = cur; cur = nxt; }
+    head = prev;
+  }
+};
+int main() {
+  SLL l; int c;
+  do {
+    cout << "\n1.Create 2.Display 3.Search 4.Insert 5.Update 6.Delete 7.Sort 8.Reverse 9.Exit: ";
+    cin >> c;
+    if (c == 1) l.create();
+    else if (c == 2) l.display();
+    else if (c == 3) l.search();
+    else if (c == 4) l.insert();
+    else if (c == 5) l.update();
+    else if (c == 6) l.del();
+    else if (c == 7) l.sort();
+    else if (c == 8) l.rev();
+  } while (c != 9);
+  return 0;
+}`, `Step 1: Make a class node (id, name, prn, cgpa, next) and a class SLL with the pointer head.
+Step 2: newNode(): create a node, read roll no, name, PRN and CGPA, set next = NULL and return it.
+Step 3: create(): repeat newNode() and join each node at the end of the list until the user enters 0.
+Step 4: display(): traverse from head to NULL and print each node. If head is NULL print "List is empty".
+Step 5: find(no): traverse until id == no and return the node, or NULL if it is not found.
+Step 6: search() prints Present / Not present using find(). update() uses find() and repeats a field menu until 5.
+Step 7: insert(): 1.Beginning, 2.End, 3.Position, 4.After a given roll no.
+        For option 4 first find that roll no. Make the new node t, then t->next = p->next and p->next = t.
+Step 8: del(): 1.First, 2.Last, 3.Position, 4.Roll no.
+        Walk with p and prev until the wanted node. Then prev->next = p->next (or head = p->next), delete p.
+Step 9: sort(): for every pair (p, s) with p->id > s->id swap all fields.
+Step 10: rev(): reverse the links with prev, cur and nxt pointers, finally head = prev.
+Step 11: main() shows the menu 1 to 9 in a do-while loop.`, `WHAT IS USED
+This is also a singly linked list but each node stores id, name, PRN and CGPA (a float). Everything is done inside class SLL with the head pointer kept private.
+
+FUNCTIONS
+newNode()  - input one student and return a ready node.
+create()   - first-time creation of the list.
+display()  - prints all students.
+find(no)   - helper that returns the address of the node with the given roll number.
+search()   - tells whether a student exists.
+update()   - modifies roll no, name, PRN or CGPA.
+insert()   - four types of insertion.
+del()      - four types of deletion.
+sort(), rev() - sort by roll no and reverse the list.
+
+LOGIC
+find() and newNode() are helper functions. They remove the duplicate code that the original program had in every case.
+Deleting needs prev so that the list stays connected: the node before the removed one is joined with the node after it.
+The "after a given roll no" insertion first finds that node and then links the new node just after it.
+Option "position" counts nodes from 1 and moves p to the node just before the wanted place.`);
+
+add("Practical 4 - Doubly Linked List (Exam Marks: Sort and Merge)", "Class DLL: create, display, sort and merge two sorted lists.", String.raw`#include <iostream>
+using namespace std;
+class node {
+public:
+  int rno, marks; string name;
+  node *prev, *next;
+};
+class DLL {
+  node *head;
+public:
+  DLL() { head = NULL; }
+  void insertEnd(int r, string n, int m) {
+    node *t = new node;
+    t->rno = r; t->name = n; t->marks = m; t->next = NULL; t->prev = NULL;
+    if (!head) { head = t; return; }
+    node *p = head;
+    while (p->next) p = p->next;
+    p->next = t; t->prev = p;
+  }
+  void create() {
+    int c, r, m; string n;
+    do {
+      cout << "Roll no, name, marks: ";
+      cin >> r >> n >> m;
+      insertEnd(r, n, m);
+      cout << "Enter 1 to stop: ";
+      cin >> c;
+    } while (c != 1);
+  }
+  void disp() {
+    if (!head) cout << "List empty\n";
+    for (node *p = head; p; p = p->next)
+      cout << p->rno << "\t" << p->name << "\t" << p->marks << endl;
+  }
+  void sort() {
+    for (node *p = head; p; p = p->next)
+      for (node *q = head; q && q->next; q = q->next)
+        if (q->marks > q->next->marks) {
+          swap(q->rno, q->next->rno); swap(q->name, q->next->name);
+          swap(q->marks, q->next->marks);
+        }
+  }
+  void merge(DLL &a, DLL &b) {
+    node *p = a.head, *q = b.head;
+    while (p && q) {
+      if (p->marks <= q->marks) { insertEnd(p->rno, p->name, p->marks); p = p->next; }
+      else { insertEnd(q->rno, q->name, q->marks); q = q->next; }
+    }
+    for (; p; p = p->next) insertEnd(p->rno, p->name, p->marks);
+    for (; q; q = q->next) insertEnd(q->rno, q->name, q->marks);
+  }
+};
+int main() {
+  DLL D1, D2, D3;
+  int ch;
+  do {
+    cout << "\n1.Create and display 2.Sort 3.Merge 4.Exit: ";
+    cin >> ch;
+    if (ch == 1) {
+      cout << "First list\n";  D1.create(); D1.disp();
+      cout << "Second list\n"; D2.create(); D2.disp();
+    } else if (ch == 2) {
+      D1.sort(); cout << "Sorted first list\n";  D1.disp();
+      D2.sort(); cout << "Sorted second list\n"; D2.disp();
+    } else if (ch == 3) {
+      D3.merge(D1, D2); cout << "Merged list\n"; D3.disp();
+    }
+  } while (ch != 4);
+  return 0;
+}`, `Step 1: Make a class node (rno, name, marks, prev, next). Each node knows its previous and next node.
+Step 2: insertEnd(r, n, m): make a new node. If head is NULL it becomes head.
+        Otherwise go to the last node p, set p->next = t and t->prev = p.
+Step 3: create(): read roll no, name and marks and call insertEnd(). Repeat until the user enters 1.
+Step 4: disp(): print every node from head to the end.
+Step 5: sort(): bubble sort on marks. Take q from head; if q->marks > q->next->marks swap the two nodes' data.
+        Repeat this whole pass once for every node.
+Step 6: merge(a, b): take p = a.head and q = b.head.
+        While both lists have nodes: compare p->marks and q->marks. Copy the smaller node to the new list
+        with insertEnd() and move that pointer forward.
+        Then copy the remaining nodes of the list that is not finished.
+Step 7: main(): option 1 creates and shows two lists D1 and D2. Option 2 sorts both. Option 3 merges them into D3.`, `WHAT IS USED
+A doubly linked list. Every node has two pointers, prev and next, so the list can be moved in both directions. The class DLL keeps the head and has the operations.
+
+FUNCTIONS
+insertEnd()  - adds one student at the end and sets both pointers.
+create()     - repeatedly reads students and calls insertEnd().
+disp()       - prints the list.
+sort()       - arranges the students by marks in ascending order.
+merge()      - joins two already sorted lists into one sorted list.
+
+LOGIC
+Sorting: the inner loop compares neighbours and pushes the bigger marks towards the end (bubble sort). Swapping only data keeps the prev/next pointers safe.
+Merging works like the merge step of merge sort. Both lists must be sorted first, so the user must choose "Sort" before "Merge".
+Because merge() copies the nodes into a new list with insertEnd(), the original lists D1 and D2 are not damaged.`);
+
+add("Practical 5 - Pizza Parlour (Circular Linked List)", "Place, serve and display orders; maximum 8 orders.", String.raw`#include <iostream>
+#define MAX 8
+using namespace std;
+class Node {
+public:
+  int order_no;
+  Node *next;
+};
+class CLL {
+  Node *head, *tail;
+  int count;
+public:
+  CLL() { head = tail = NULL; count = 0; }
+  void add_order(int x) {
+    if (count == MAX) { cout << "Orders are full\n"; return; }
+    Node *t = new Node;
+    t->order_no = x;
+    if (!head) head = tail = t;
+    else { tail->next = t; tail = t; }
+    tail->next = head;                  // keep the list circular
+    count++;
+  }
+  void serve_order() {
+    if (!head) { cout << "No orders to serve\n"; return; }
+    cout << "Served order: " << head->order_no << endl;
+    if (head == tail) { delete head; head = tail = NULL; }
+    else { Node *t = head; head = head->next; tail->next = head; delete t; }
+    count--;
+  }
+  void display() {
+    if (!head) { cout << "No orders\n"; return; }
+    Node *p = head;
+    do { cout << p->order_no << " "; p = p->next; } while (p != head);
+    cout << endl;
+  }
+};
+int main() {
+  CLL list;
+  int choice, id = 1;
+  do {
+    cout << "\n1.Place order 2.Display 3.Serve 4.Exit: ";
+    cin >> choice;
+    if (choice == 1) { list.add_order(id); id++; }
+    else if (choice == 2) list.display();
+    else if (choice == 3) list.serve_order();
+  } while (choice != 4);
+  return 0;
+}`, `Step 1: Make a class Node (order_no, next) and a class CLL with head, tail and count. MAX = 8 orders.
+Step 2: add_order(x): if count == 8 print "Orders are full".
+        Else create a node. If the list is empty then head = tail = node.
+        Otherwise tail->next = node and tail = node.
+        In both cases set tail->next = head to keep the list circular. count = count + 1.
+Step 3: serve_order(): if head is NULL print "No orders to serve".
+        Print head->order_no. If there is only one node (head == tail) delete it and make head = tail = NULL.
+        Else save head in t, head = head->next, tail->next = head, delete t. count = count - 1.
+Step 4: display(): start at head and use a do-while loop, printing order_no and moving to next, until we are back at head.
+Step 5: main(): a counter id starts at 1. Menu: 1.Place order (id is used then id++) 2.Display 3.Serve 4.Exit.`, `WHAT IS USED
+A circular linked list used as a queue. In a circular list the last node points back to the first node, so there is no NULL at the end. The tail pointer is kept so that the last node is available at once.
+
+FUNCTIONS
+add_order(x) - joins a new order at the rear (after tail). Not allowed after 8 orders.
+serve_order()- removes and serves the oldest order from the front (head). First come, first served.
+display()    - prints all current orders once.
+main()       - gives the menu and gives each order a new number using id.
+
+LOGIC
+Normal list loops stop at NULL, but here that never comes. So the loop is a do-while that stops when we reach head again.
+Every time the head or the tail changes, the line tail->next = head is used again so the circle stays complete.
+count is used to stop more than 8 pending orders (the limit of the pizza parlour).`);
+
+add("Practical 6 (first) - Expression Conversion & Evaluation (Menu)", "Stack class: prefix to infix, infix to postfix, postfix evaluation.", String.raw`#include <iostream>
+#include <string>
+#include <cmath>
+using namespace std;
+class Stack {
+  string s[100];
+  int top;
+public:
+  Stack() { top = -1; }
+  bool isEmpty() { return top == -1; }
+  void push(string x) { s[++top] = x; }
+  string pop() { return s[top--]; }
+  string peek() { return s[top]; }
+};
+class Expression {
+  bool isOp(char c) { return c == '+' || c == '-' || c == '*' || c == '/' || c == '^'; }
+  int prec(char c) {
+    if (c == '^') return 3;
+    if (c == '*' || c == '/') return 2;
+    if (c == '+' || c == '-') return 1;
+    return 0;
+  }
+public:
+  void pre_to_in(string pre) {
+    Stack s;
+    for (int i = pre.length() - 1; i >= 0; i--) {
+      if (isOp(pre[i])) {
+        string a = s.pop(), b = s.pop();
+        s.push("(" + a + pre[i] + b + ")");
+      } else s.push(string(1, pre[i]));
+    }
+    cout << "Infix: " << s.pop() << endl;
+  }
+  void in_to_post(string in) {
+    Stack s; string post = "";
+    for (int i = 0; i < in.length(); i++) {
+      char c = in[i];
+      if (isalnum(c)) post += c;
+      else if (c == '(') s.push("(");
+      else if (c == ')') {
+        while (s.peek() != "(") post += s.pop();
+        s.pop();
+      } else {
+        while (!s.isEmpty() && prec(s.peek()[0]) >= prec(c)) post += s.pop();
+        s.push(string(1, c));
+      }
+    }
+    while (!s.isEmpty()) post += s.pop();
+    cout << "Postfix: " << post << endl;
+  }
+  void post_eval(string post) {
+    Stack s;
+    for (int i = 0; i < post.length(); i++) {
+      char c = post[i];
+      if (isdigit(c)) s.push(string(1, c));
+      else if (isOp(c)) {
+        int b = stoi(s.pop()), a = stoi(s.pop()), r = 0;
+        if (c == '+') r = a + b;
+        else if (c == '-') r = a - b;
+        else if (c == '*') r = a * b;
+        else if (c == '/') r = a / b;
+        else r = pow(a, b);
+        s.push(to_string(r));
+      }
+    }
+    cout << "Answer: " << s.pop() << endl;
+  }
+};
+int main() {
+  Expression e;
+  int ch;
+  string str;
+  do {
+    cout << "\n1.Prefix to Infix 2.Infix to Postfix 3.Postfix Evaluation 4.Exit: ";
+    cin >> ch;
+    if (ch >= 1 && ch <= 3) {
+      cout << "Enter expression: ";
+      cin >> str;
+      if (ch == 1) e.pre_to_in(str);
+      else if (ch == 2) e.in_to_post(str);
+      else e.post_eval(str);
+    }
+  } while (ch != 4);
+  return 0;
+}`, `Step 1: Make a Stack class that stores strings (push, pop, peek, isEmpty). Make a class Expression that uses it.
+Step 2: PREFIX TO INFIX (pre_to_in): scan the prefix expression from right to left.
+        Operand: push it. Operator: pop two values a and b, push the string "(" + a + operator + b + ")".
+        At the end the stack has one value, the infix expression.
+Step 3: INFIX TO POSTFIX (in_to_post): scan from left to right.
+        Operand: add to the output string.  "(": push it.
+        ")": pop and add to output until "(" is found, then remove "(".
+        Operator: while the stack top has greater or equal precedence, pop it to the output; then push the new operator.
+        At the end pop everything left on the stack to the output.
+Step 4: POSTFIX EVALUATION (post_eval): scan from left to right.
+        Digit: push it. Operator: pop b, then pop a, calculate a operator b, push the result.
+        The last value on the stack is the answer.
+Step 5: main(): menu 1.Prefix to Infix 2.Infix to Postfix 3.Evaluate 4.Exit. Read the expression and call the function.`, `WHAT IS USED
+A stack (last in, first out) written as a class with an array of strings. The class Expression has the three conversion functions and uses a Stack object inside each of them.
+
+FUNCTIONS
+push(), pop(), peek(), isEmpty() - basic stack operations. peek() only looks at the top.
+isOp(c)      - tells whether a character is + - * / ^.
+prec(c)      - gives priority: ^ = 3, * and / = 2, + and - = 1, others = 0.
+pre_to_in()  - prefix to fully bracketed infix.
+in_to_post() - infix to postfix.
+post_eval()  - calculates the value of a postfix expression.
+
+LOGIC
+Postfix has no brackets, so a stack can evaluate it easily: the two top values are always the operands of the next operator.
+In infix to postfix, an operator waits on the stack until an operator of lower priority arrives. That is how the correct order is kept.
+Because "(" has priority 0, it is never popped by an operator. It is removed only when ")" arrives.
+In the evaluation the second popped value is the left operand (a - b needs the first one on the left), so order of pops matters.
+Use single letters for conversion and single digits for evaluation.`);
+
+add("Practical 6 (second) - Expression Conversion using Functions", "Same stack idea written as simple functions with one run.", String.raw`#include <iostream>
+#include <string>
+#include <cmath>
+using namespace std;
+class Stack {
+  string data[100];
+  int top;
+public:
+  Stack() { top = -1; }
+  bool isEmpty() { return top == -1; }
+  void push(string x) { data[++top] = x; }
+  string pop() { return isEmpty() ? "" : data[top--]; }
+  string peek() { return isEmpty() ? "" : data[top]; }
+};
+bool isOperator(char x) {
+  return x == '+' || x == '-' || x == '*' || x == '/' || x == '^';
+}
+int precedence(char c) {
+  if (c == '^') return 3;
+  if (c == '*' || c == '/') return 2;
+  if (c == '+' || c == '-') return 1;
+  return 0;
+}
+string prefixToInfix(string prefix) {
+  Stack s;
+  for (int i = prefix.length() - 1; i >= 0; i--) {
+    if (isOperator(prefix[i])) {
+      string op1 = s.pop(), op2 = s.pop();
+      s.push("(" + op1 + prefix[i] + op2 + ")");
+    } else s.push(string(1, prefix[i]));
+  }
+  return s.peek();
+}
+string infixToPostfix(string infix) {
+  Stack s; string postfix = "";
+  for (int i = 0; i < infix.length(); i++) {
+    char c = infix[i];
+    if (isalnum(c)) postfix += c;
+    else if (c == '(') s.push("(");
+    else if (c == ')') {
+      while (!s.isEmpty() && s.peek() != "(") postfix += s.pop();
+      s.pop();
+    } else if (isOperator(c)) {
+      while (!s.isEmpty() && precedence(s.peek()[0]) >= precedence(c)) postfix += s.pop();
+      s.push(string(1, c));
+    }
+  }
+  while (!s.isEmpty()) postfix += s.pop();
+  return postfix;
+}
+int evaluatePostfix(string postfix) {
+  Stack s;
+  for (int i = 0; i < postfix.length(); i++) {
+    char c = postfix[i];
+    if (isdigit(c)) s.push(string(1, c));
+    else if (isOperator(c)) {
+      int b = stoi(s.pop()), a = stoi(s.pop()), r = 0;
+      switch (c) {
+        case '+': r = a + b; break;
+        case '-': r = a - b; break;
+        case '*': r = a * b; break;
+        case '/': r = a / b; break;
+        case '^': r = pow(a, b); break;
+      }
+      s.push(to_string(r));
+    }
+  }
+  return stoi(s.peek());
+}
+int main() {
+  string prefix, infix, postfix;
+  cout << "Enter prefix expression: ";
+  cin >> prefix;
+  cout << "Prefix to Infix: " << prefixToInfix(prefix) << endl;
+  cout << "Enter infix expression: ";
+  cin >> infix;
+  cout << "Infix to Postfix: " << infixToPostfix(infix) << endl;
+  cout << "Enter postfix expression to evaluate: ";
+  cin >> postfix;
+  cout << "Result: " << evaluatePostfix(postfix) << endl;
+  return 0;
+}`, `Step 1: Make a Stack class (push, pop, peek, isEmpty) using an array of strings.
+Step 2: isOperator(x) checks for + - * / ^ and precedence(c) returns 3 for ^, 2 for * and /, 1 for + and -.
+Step 3: prefixToInfix(prefix):
+        For i from the last character to the first: operand -> push; operator -> pop op1, pop op2,
+        push "(" + op1 + operator + op2 + ")". Return the top of the stack.
+Step 4: infixToPostfix(infix): scan from left to right.
+        Letter or digit -> add to postfix.  "(" -> push.
+        ")" -> pop to postfix until "(", then remove it.
+        Operator -> pop operators of equal or higher precedence to postfix, then push the current operator.
+        At the end pop all remaining operators.
+Step 5: evaluatePostfix(postfix): digit -> push. Operator -> pop b, pop a, calculate with a switch, push the result.
+        Return the last value.
+Step 6: main(): read a prefix expression and convert, read an infix expression and convert,
+        read a postfix expression and evaluate. Print each result.`, `WHAT IS USED
+A Stack class and three normal functions. This version is simpler to read than the menu version because main() just runs the three jobs one after the other.
+
+FUNCTIONS
+Stack::push / pop / peek / isEmpty - the stack operations (pop and peek return an empty string when the stack is empty).
+isOperator()      - checks whether a character is an operator.
+precedence()      - priority of an operator.
+prefixToInfix()   - converts using a right-to-left scan.
+infixToPostfix()  - converts using operator priority and brackets.
+evaluatePostfix() - finds the final numeric answer.
+
+LOGIC
+All three algorithms depend on the stack. In prefix conversion the operands are waiting on the stack until their operator is met. In infix to postfix, operators wait on the stack. In evaluation, numbers wait on the stack.
+stoi() changes a string to an int and to_string() changes an int to a string. They replace the long hand-made conversion functions of the original code. The stack is made of strings only to store both operands and brackets in one place.`);
+
+add("Practical 7 - 2x2 Sudoku Solver (Backtracking)", "4x4 board, numbers 1 to 4, solved using recursion.", String.raw`#include <iostream>
+using namespace std;
+int board[4][4];
+bool isSafe(int row, int col, int val) {
+  for (int i = 0; i < 4; i++)                       // row and column check
+    if (board[row][i] == val || board[i][col] == val) return false;
+  int sr = row - row % 2, sc = col - col % 2;       // 2x2 box check
+  for (int i = 0; i < 2; i++)
+    for (int j = 0; j < 2; j++)
+      if (board[sr + i][sc + j] == val) return false;
+  return true;
+}
+bool solve() {
+  for (int row = 0; row < 4; row++)
+    for (int col = 0; col < 4; col++)
+      if (board[row][col] == 0) {                   // empty cell found
+        for (int val = 1; val <= 4; val++) {
+          if (isSafe(row, col, val)) {
+            board[row][col] = val;
+            if (solve()) return true;
+            board[row][col] = 0;                    // backtrack
+          }
+        }
+        return false;
+      }
+  return true;                                      // no empty cell left
+}
+int main() {
+  cout << "Enter 4x4 sudoku (0 for empty):\n";
+  for (int i = 0; i < 4; i++)
+    for (int j = 0; j < 4; j++) cin >> board[i][j];
+  if (solve()) {
+    cout << "Solved Sudoku:\n";
+    for (int i = 0; i < 4; i++) {
+      for (int j = 0; j < 4; j++) cout << board[i][j] << " ";
+      cout << endl;
+    }
+  } else cout << "Solution not possible\n";
+  return 0;
+}`, `Step 1: Take a 4 x 4 board (a 2x2 Sudoku). Numbers allowed are 1 to 4. 0 means an empty cell.
+Step 2: isSafe(row, col, val): return false if val is already in the same row or the same column.
+        Find the top-left cell of the 2x2 box: startRow = row - row%2, startCol = col - col%2.
+        Return false if val is in that box. Otherwise return true.
+Step 3: solve(): scan the board for the first empty cell (0).
+Step 4: For val = 1 to 4: if isSafe(row, col, val), put val in the cell and call solve() again.
+Step 5: If solve() returns true, stop - the board is solved.
+        Else set the cell back to 0 (backtrack) and try the next val.
+Step 6: If no value fits, return false so the previous cell can try another number.
+Step 7: If no empty cell is found, all cells are filled, return true.
+Step 8: main(): read the board, call solve(). Print the board or "Solution not possible".`, `WHAT IS USED
+A global 2D array board[4][4] and recursion with backtracking. Backtracking means: try a choice, go ahead, and if it fails come back and change the choice.
+
+FUNCTIONS
+isSafe(row, col, val) - checks the three Sudoku rules: row, column and 2x2 box.
+solve()               - finds an empty cell, tries 1 to 4 and calls itself for the next empty cell.
+main()                - input, calling solve(), output.
+
+LOGIC
+Consider a cell where only 3 and 4 are allowed. The program puts 3 and goes to the next cell. If a later cell has no valid number, that call returns false, the 3 is erased (board = 0), and 4 is tried.
+This undo step is the "backtrack". It makes the program try all possibilities in an organised way without repeating mistakes.
+The row/column check and the box check are separated so you can explain each rule. For a 4x4 board the box size is 2, so row % 2 and col % 2 give the position inside the box.`);
+
+add("Practical 8 - Round Robin Scheduling (Circular Linked List)", "Each process is a node; time quantum based scheduling.", String.raw`#include <iostream>
+using namespace std;
+class Process {
+public:
+  int pid, arrival, burst, remaining, completion;
+  Process *next;
+};
+class CLL {
+  Process *head, *tail;
+  int n;
+public:
+  CLL() { head = tail = NULL; n = 0; }
+  void accept() {
+    cout << "Number of processes: ";
+    cin >> n;
+    for (int i = 1; i <= n; i++) {
+      Process *p = new Process;
+      p->pid = i;
+      cout << "Process " << i << " arrival and burst time: ";
+      cin >> p->arrival >> p->burst;
+      p->remaining = p->burst; p->completion = 0;
+      if (!head) head = tail = p;
+      else { tail->next = p; tail = p; }
+      tail->next = head;                            // circular link
+    }
+  }
+  void schedule(int tq) {
+    int time = 0, left = n;
+    Process *p = head;
+    while (left > 0) {
+      if (p->remaining > 0) {
+        int run = (p->remaining < tq) ? p->remaining : tq;
+        time += run;
+        p->remaining -= run;
+        if (p->remaining == 0) { p->completion = time; left--; }
+      }
+      p = p->next;
+    }
+  }
+  void display() {
+    float tc = 0, tt = 0, tw = 0;
+    Process *p = head;
+    cout << "PID\tAT\tBT\tCT\tTAT\tWT\n";
+    do {
+      int tat = p->completion - p->arrival, wt = tat - p->burst;
+      cout << p->pid << "\t" << p->arrival << "\t" << p->burst << "\t"
+           << p->completion << "\t" << tat << "\t" << wt << endl;
+      tc += p->completion; tt += tat; tw += wt;
+      p = p->next;
+    } while (p != head);
+    cout << "Average CT = " << tc / n << endl;
+    cout << "Average TAT = " << tt / n << endl;
+    cout << "Average WT = " << tw / n << endl;
+  }
+};
+int main() {
+  CLL robin;
+  int tq;
+  cout << "Time quantum: ";
+  cin >> tq;
+  robin.accept();
+  robin.schedule(tq);
+  robin.display();
+  return 0;
+}`, `Step 1: Make a class Process (pid, arrival, burst, remaining, completion, next). Make a class CLL with head, tail and n.
+Step 2: accept(): read n. For each process create a node, read arrival time and burst time,
+        set remaining = burst and completion = 0, add it at the end and set tail->next = head (circular).
+Step 3: Read the time quantum tq in main().
+Step 4: schedule(tq): time = 0, left = n (processes not finished), p = head.
+        While left > 0:
+          if p->remaining > 0:
+              run = smaller of (tq, p->remaining)
+              time = time + run
+              p->remaining = p->remaining - run
+              if p->remaining == 0: p->completion = time and left = left - 1
+          move p = p->next (go to the next process in the circle)
+Step 5: Turnaround time = completion - arrival.   Waiting time = turnaround - burst.
+Step 6: display(): print the table for every process using a do-while loop till head comes again,
+        and add the totals to print average completion, turnaround and waiting times.`, `WHAT IS USED
+A circular linked list where every node is one process. Round Robin scheduling gives each process a small fixed slice of CPU time called the time quantum (tq). After its slice the process goes to the back and the next one runs.
+
+FUNCTIONS
+accept()    - input of all processes and creation of the circular list.
+schedule()  - the Round Robin simulation. It calculates completion time of every process.
+display()   - prints the table: PID, arrival (AT), burst (BT), completion (CT), turnaround (TAT), waiting (WT), and the three averages.
+
+LOGIC
+The circular list is perfect because after the last process the pointer comes automatically to the first one.
+A process that needs less time than tq runs only for its remaining time. A longer process runs for tq and waits for its next turn.
+The clock (time) increases by the time actually used. When a process finishes, the current time is its completion time.
+Turnaround time is the total time from arrival to completion. Waiting time is the part of it when the process was not running.
+Note: like the original program, all processes are treated as ready from time 0.`);
+
+add("Practical 9 (first) - Deque using Array (Shopping List)", "Input restricted and output restricted deque.", String.raw`#include <iostream>
+#define MAX 20
+using namespace std;
+class dequeue {
+  int front, rear, a[MAX];
+public:
+  dequeue() { front = rear = -1; }
+  void insert_end(int x) {
+    if (rear == MAX - 1) { cout << "Overflow\n"; return; }
+    if (front == -1) front = 0;
+    a[++rear] = x;
+  }
+  void insert_beg(int x) {
+    if (front == -1) { front = rear = 0; a[0] = x; }
+    else if (front > 0) a[--front] = x;
+    else cout << "Overflow\n";
+  }
+  void delete_beg() {
+    if (front == -1) { cout << "Underflow\n"; return; }
+    cout << "Deleted: " << a[front] << endl;
+    if (front == rear) front = rear = -1; else front++;
+  }
+  void delete_end() {
+    if (front == -1) { cout << "Underflow\n"; return; }
+    cout << "Deleted: " << a[rear] << endl;
+    if (front == rear) front = rear = -1; else rear--;
+  }
+  void display() {
+    if (front == -1) { cout << "Deque is empty\n"; return; }
+    for (int i = front; i <= rear; i++) cout << a[i] << " ";
+    cout << endl;
+  }
+};
+int main() {
+  dequeue q, p;
+  int ch, ch1, val;
+  do {
+    cout << "\n1.Input restricted 2.Output restricted 3.Exit: ";
+    cin >> ch;
+    if (ch == 1) {                                  // insert only at rear
+      do {
+        cout << "1.Insert 2.Delete front 3.Delete rear 4.Display 5.Back: ";
+        cin >> ch1;
+        if (ch1 == 1) { cout << "Element: "; cin >> val; q.insert_end(val); }
+        else if (ch1 == 2) q.delete_beg();
+        else if (ch1 == 3) q.delete_end();
+        else if (ch1 == 4) q.display();
+      } while (ch1 != 5);
+    } else if (ch == 2) {                           // delete only at front
+      do {
+        cout << "1.Insert front 2.Insert rear 3.Delete 4.Display 5.Back: ";
+        cin >> ch1;
+        if (ch1 == 1) { cout << "Element: "; cin >> val; p.insert_beg(val); }
+        else if (ch1 == 2) { cout << "Element: "; cin >> val; p.insert_end(val); }
+        else if (ch1 == 3) p.delete_beg();
+        else if (ch1 == 4) p.display();
+      } while (ch1 != 5);
+    }
+  } while (ch != 3);
+  return 0;
+}`, `Step 1: Make a class dequeue with an array a[20] and two indexes front and rear. front = rear = -1 means empty.
+Step 2: insert_end(x): if rear is at the last index print overflow.
+        If the deque is empty set front = 0. Then rear = rear + 1 and a[rear] = x.
+Step 3: insert_beg(x): if empty set front = rear = 0 and store x.
+        Else if front > 0 then front = front - 1 and store x. Otherwise there is no space before the front (overflow).
+Step 4: delete_beg(): if empty print underflow. Print a[front]. If front == rear it was the last item so set both to -1; else front = front + 1.
+Step 5: delete_end(): if empty print underflow. Print a[rear]. If front == rear set both to -1; else rear = rear - 1.
+Step 6: display(): print a[front] to a[rear].
+Step 7: main(): choice 1 = Input restricted deque: insert only at the rear, delete from front or rear.
+        Choice 2 = Output restricted deque: delete only from the front, insert at the front or rear.
+        Each choice has its own do-while menu that ends with 5 (Back).`, `WHAT IS USED
+A deque (double ended queue) made with an array and two index variables, front and rear. Two objects are used: q for the input restricted deque and p for the output restricted deque.
+
+FUNCTIONS
+insert_end(x) / insert_beg(x) - add an item at the rear / at the front.
+delete_beg() / delete_end()   - remove from the front / from the rear.
+display()                     - shows the items from front to rear.
+main()                        - the two menus.
+
+LOGIC
+Input restricted: you can insert at only one end (rear) but remove from both ends.
+Output restricted: you can remove from only one end (front) but insert at both ends.
+The restriction is applied simply by showing only the allowed operations in each menu.
+Moving front left and rear right makes room for the elements. If front = 0 no item can be added at the front (array has no space before index 0).
+When the last item is removed, front and rear are reset to -1 so that the deque is empty again. The original delete_end() moved rear the wrong way; here rear = rear - 1 is used.`);
+
+add("Practical 9 (second) - Deque using Linked List (Shopping Mall)", "Doubly linked nodes; entry/exit from front and rear gate.", String.raw`#include <iostream>
+using namespace std;
+class node {
+public:
+  int customer_no;
+  node *next, *prev;
+};
+class deque {
+  node *front, *rear;
+public:
+  deque() { front = rear = NULL; }
+  bool isEmpty() { return front == NULL; }
+  void insertFront(int x) {
+    node *t = new node;
+    t->customer_no = x; t->prev = NULL; t->next = front;
+    if (isEmpty()) rear = t; else front->prev = t;
+    front = t;
+  }
+  void insertRear(int x) {
+    node *t = new node;
+    t->customer_no = x; t->next = NULL; t->prev = rear;
+    if (isEmpty()) front = t; else rear->next = t;
+    rear = t;
+  }
+  void deleteFront() {
+    if (isEmpty()) { cout << "No customers inside\n"; return; }
+    node *t = front;
+    front = front->next;
+    if (front == NULL) rear = NULL; else front->prev = NULL;
+    delete t;
+  }
+  void deleteRear() {
+    if (isEmpty()) { cout << "No customers inside\n"; return; }
+    node *t = rear;
+    rear = rear->prev;
+    if (rear == NULL) front = NULL; else rear->next = NULL;
+    delete t;
+  }
+  void display() {
+    if (isEmpty()) { cout << "No customers inside\n"; return; }
+    for (node *p = front; p; p = p->next) cout << p->customer_no << " ";
+    cout << endl;
+  }
+};
+int main() {
+  deque dq;
+  int choice, no;
+  do {
+    cout << "\n1.Enter front 2.Enter rear 3.Exit front 4.Exit rear 5.Display 6.Quit: ";
+    cin >> choice;
+    if (choice == 1 || choice == 2) {
+      cout << "Customer number: ";
+      cin >> no;
+      if (choice == 1) dq.insertFront(no); else dq.insertRear(no);
+    }
+    else if (choice == 3) dq.deleteFront();
+    else if (choice == 4) dq.deleteRear();
+    else if (choice == 5) dq.display();
+  } while (choice != 6);
+  return 0;
+}`, `Step 1: Make a class node (customer_no, next, prev) and a class deque with pointers front and rear.
+Step 2: isEmpty() returns true when front == NULL.
+Step 3: insertFront(x): make a node t with t->prev = NULL and t->next = front.
+        If empty then rear = t, else front->prev = t. Finally front = t.
+Step 4: insertRear(x): make a node t with t->next = NULL and t->prev = rear.
+        If empty then front = t, else rear->next = t. Finally rear = t.
+Step 5: deleteFront(): if empty print the message. Else t = front, front = front->next.
+        If front is now NULL then rear = NULL, else front->prev = NULL. delete t.
+Step 6: deleteRear(): if empty print the message. Else t = rear, rear = rear->prev.
+        If rear is now NULL then front = NULL, else rear->next = NULL. delete t.
+Step 7: display(): go from front to the end and print each customer number.
+Step 8: main(): menu 1.Enter from front gate 2.Enter from rear gate 3.Exit from front gate 4.Exit from rear gate 5.Display 6.Quit.`, `WHAT IS USED
+A deque made with a doubly linked list. Each node has prev and next pointers, so both ends can be added and removed quickly. There is no fixed size, unlike the array version.
+
+FUNCTIONS
+isEmpty()      - true when no customer is inside.
+insertFront() / insertRear() - a customer enters from the front gate / rear gate.
+deleteFront() / deleteRear() - a customer leaves from the front gate / rear gate.
+display()      - prints the customers present in the mall.
+
+LOGIC
+The front and rear pointers always point to the first and last node.
+When we add to an empty list, both front and rear must point to the new node.
+When we remove the only node, both must become NULL; otherwise the new end node must have its pointer set to NULL, so no pointer points to deleted memory.
+The prev pointer is what makes deleteRear() easy. We can go from rear to the previous node without scanning the whole list.`);
+
+add("Practical 10 - Student Records: Sorting and Searching", "Bubble, insertion, quick sort; linear, binary, Fibonacci search.", String.raw`#include <iostream>
+using namespace std;
+class data {
+public:
+  int roll_no; string name; double sgpa; string department;
+};
+data arr[100];
+int n = 0;
+void enter() {
+  cout << "Number of students: ";
+  cin >> n;
+  for (int i = 0; i < n; i++) {
+    int ch;
+    cout << "Roll no, name, SGPA: ";
+    cin >> arr[i].roll_no >> arr[i].name >> arr[i].sgpa;
+    cout << "Department 1.Computer 2.Software 3.ENTC 4.Mechanical 5.Design: ";
+    cin >> ch;
+    string dep[] = {"Computer", "Computer", "Software", "ENTC", "Mechanical", "Design"};
+    arr[i].department = (ch >= 1 && ch <= 5) ? dep[ch] : dep[0];
   }
 }
-
-function download(name, text){
-  var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 500);
+void show(int i) {
+  cout << arr[i].roll_no << " " << arr[i].name << " " << arr[i].sgpa << " " << arr[i].department << endl;
 }
+void display(int count) { for (int i = 0; i < count; i++) show(i); }
+void bubble_sort() {                                 // by roll no
+  for (int i = 0; i < n - 1; i++)
+    for (int j = 0; j < n - 1 - i; j++)
+      if (arr[j].roll_no > arr[j + 1].roll_no) swap(arr[j], arr[j + 1]);
+}
+void insertion_sort() {                              // by name
+  for (int i = 1; i < n; i++) {
+    data t = arr[i];
+    int j = i - 1;
+    while (j >= 0 && arr[j].name > t.name) { arr[j + 1] = arr[j]; j--; }
+    arr[j + 1] = t;
+  }
+}
+int partition(int low, int high) {
+  double pivot = arr[high].sgpa;
+  int i = low - 1;
+  for (int j = low; j < high; j++)
+    if (arr[j].sgpa >= pivot) { i++; swap(arr[i], arr[j]); }   // descending
+  swap(arr[i + 1], arr[high]);
+  return i + 1;
+}
+void quick_sort(int low, int high) {
+  if (low < high) {
+    int p = partition(low, high);
+    quick_sort(low, p - 1);
+    quick_sort(p + 1, high);
+  }
+}
+void linear_search() {
+  double s; bool found = false;
+  cout << "SGPA to search: ";
+  cin >> s;
+  for (int i = 0; i < n; i++) if (arr[i].sgpa == s) { show(i); found = true; }
+  if (!found) cout << "Not found\n";
+}
+void binary_search() {
+  insertion_sort();
+  string s; cout << "Name to search: "; cin >> s;
+  int low = 0, high = n - 1;
+  while (low <= high) {
+    int mid = (low + high) / 2;
+    if (arr[mid].name == s) { show(mid); return; }
+    if (arr[mid].name < s) low = mid + 1; else high = mid - 1;
+  }
+  cout << "Not found\n";
+}
+void fibonacci_search() {
+  insertion_sort();
+  string s; cout << "Name to check for Computer department: "; cin >> s;
+  int f2 = 0, f1 = 1, f = 1, offset = -1;
+  while (f < n) { f2 = f1; f1 = f; f = f1 + f2; }
+  while (f > 1) {
+    int i = min(offset + f2, n - 1);
+    if (arr[i].name < s) { f = f1; f1 = f2; f2 = f - f1; offset = i; }
+    else if (arr[i].name > s) { f = f2; f1 = f1 - f2; f2 = f - f1; }
+    else {
+      cout << s << (arr[i].department == "Computer" ? " is" : " is not") << " in Computer department\n";
+      return;
+    }
+  }
+  if (f1 && offset + 1 < n && arr[offset + 1].name == s)
+    cout << s << (arr[offset + 1].department == "Computer" ? " is" : " is not") << " in Computer department\n";
+  else cout << "Not found\n";
+}
+int main() {
+  enter();
+  int ch;
+  do {
+    cout << "\n1.Display 2.Sort roll no 3.Sort name 4.Top 10 by SGPA 5.Search SGPA"
+         << " 6.Search name 7.Computer dept check 8.Exit: ";
+    cin >> ch;
+    if (ch == 1) display(n);
+    else if (ch == 2) { bubble_sort(); display(n); }
+    else if (ch == 3) { insertion_sort(); display(n); }
+    else if (ch == 4) { quick_sort(0, n - 1); display(n < 10 ? n : 10); }
+    else if (ch == 5) linear_search();
+    else if (ch == 6) binary_search();
+    else if (ch == 7) fibonacci_search();
+  } while (ch != 8);
+  return 0;
+}`, `Step 1: Make a class data (roll_no, name, sgpa, department) and a global array arr[100] with n students.
+Step 2: enter(): read n and the details of each student. The department is chosen by a number (1 to 5).
+Step 3: BUBBLE SORT by roll no: repeat n-1 passes; in each pass compare arr[j] and arr[j+1] and swap if arr[j] is bigger.
+Step 4: INSERTION SORT by name: take arr[i] as key, move all bigger names one step right, put the key in the gap.
+Step 5: QUICK SORT by SGPA (highest first): choose arr[high] as pivot.
+        partition() moves every value >= pivot to the left side and places the pivot at its correct position i+1.
+        Call quick_sort() on the left part and on the right part. Then display the first 10 students (the toppers).
+Step 6: LINEAR SEARCH by SGPA: check each student from 0 to n-1 and print all who match.
+Step 7: BINARY SEARCH by name: sort by name, set low = 0 and high = n-1.
+        mid = (low+high)/2. If name matches print it; if arr[mid].name < key then low = mid+1; else high = mid-1.
+Step 8: FIBONACCI SEARCH by name (department check): sort by name. Find the smallest Fibonacci number f >= n.
+        Compare the key with arr[offset + f2]. If the key is bigger move offset ahead and go down one Fibonacci step;
+        if it is smaller go down two steps. If it matches, check whether department == "Computer".
+Step 9: main(): call enter() and then repeat the menu 1 to 8 until Exit.`, `WHAT IS USED
+A class data (one student) and a global array of objects. Different sorting and searching techniques work on the same data.
 
-items.forEach(function(it){
-  var card = document.createElement('div');
-  card.className = 'card';
-  card.dataset.search = (it.num + ' ' + it.title + ' ' + it.file).toLowerCase();
+FUNCTIONS
+enter(), show(i), display(count) - input and printing.
+bubble_sort()    - sorts by roll number. Simple, compares neighbours.
+insertion_sort() - sorts by name. Good for nearly sorted data.
+partition(), quick_sort() - sort by SGPA from the highest; fast on average because it divides the array.
+linear_search()  - checks each record; works on unsorted data and finds all matches.
+binary_search()  - works only on sorted data; halves the search range each time.
+fibonacci_search()- like binary search but divides using Fibonacci numbers (only addition and subtraction).
 
-  var num = document.createElement('span'); num.className = 'num'; num.textContent = 'PRACTICAL ' + it.num;
-  var title = document.createElement('div'); title.className = 'title'; title.textContent = it.title;
-  var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = it.file + '.cpp';
+LOGIC
+Sorting must be done before binary or Fibonacci search, so those functions call insertion_sort() first.
+After quick sort the toppers are at the start of the array, so the first 10 records are the top 10.
+Fibonacci search keeps three Fibonacci numbers (f, f1, f2). Each comparison removes about one third or two thirds of the data, then the numbers move one or two steps back.
+The original program called ask() again and again from inside the functions. Here a normal do-while menu in main() does that job, which is safer and easier to follow.`);
 
-  var btns = document.createElement('div'); btns.className = 'btns';
-  var view = document.createElement('button'); view.className = 'primary'; view.textContent = 'View code';
-  var copy = document.createElement('button'); copy.textContent = 'Copy code';
-  var dl = document.createElement('button'); dl.textContent = 'Download .txt';
-  btns.appendChild(view); btns.appendChild(copy); btns.appendChild(dl);
+add("Practical 11 (first) - Hashing with Chaining", "Array of linked lists; insert, search, delete, display.", String.raw`#include <iostream>
+#define TABLE_SIZE 10
+using namespace std;
+struct node {
+  int data;
+  node *next;
+};
+node *head[TABLE_SIZE];                              // all NULL at the start
+void insert() {
+  int key;
+  cout << "Value to insert: ";
+  cin >> key;
+  int i = key % TABLE_SIZE;
+  node *t = new node;
+  t->data = key; t->next = NULL;
+  if (head[i] == NULL) head[i] = t;
+  else {
+    node *c = head[i];
+    while (c->next != NULL) c = c->next;
+    c->next = t;
+  }
+}
+void search() {
+  int key;
+  cout << "Value to search: ";
+  cin >> key;
+  for (node *c = head[key % TABLE_SIZE]; c != NULL; c = c->next)
+    if (c->data == key) { cout << "Found\n"; return; }
+  cout << "Not found\n";
+}
+void del() {
+  int key;
+  cout << "Value to delete: ";
+  cin >> key;
+  int i = key % TABLE_SIZE;
+  node *c = head[i], *prev = NULL;
+  while (c != NULL && c->data != key) { prev = c; c = c->next; }
+  if (c == NULL) { cout << "Not found\n"; return; }
+  if (prev == NULL) head[i] = c->next; else prev->next = c->next;
+  delete c;
+  cout << "Deleted\n";
+}
+void display() {
+  for (int i = 0; i < TABLE_SIZE; i++) {
+    cout << i << ": ";
+    if (head[i] == NULL) cout << "empty";
+    for (node *c = head[i]; c != NULL; c = c->next) cout << c->data << " -> ";
+    cout << endl;
+  }
+}
+int main() {
+  int opt;
+  do {
+    cout << "\n1.Insert 2.Display 3.Search 4.Delete 5.Exit: ";
+    cin >> opt;
+    if (opt == 1) insert();
+    else if (opt == 2) display();
+    else if (opt == 3) search();
+    else if (opt == 4) del();
+  } while (opt != 5);
+  return 0;
+}`, `Step 1: Take a hash table of size 10. head[0..9] are pointers to the first node of each chain. At the start all are NULL.
+Step 2: Hash function: index = key % 10.
+Step 3: insert(): read key, find the index, make a new node.
+        If head[index] is NULL the new node becomes the head. Otherwise move to the last node of that chain and attach it.
+Step 4: search(): find the index, walk through the chain of head[index] and compare each data with the key.
+        Print Found when equal; print Not found if the chain ends.
+Step 5: del(): find the index and walk through the chain keeping a prev pointer.
+        If the key is found: if prev is NULL then head[index] = c->next; else prev->next = c->next. Delete the node.
+Step 6: display(): for every index 0 to 9 print the chain (data -> data -> ...) or "empty".
+Step 7: main(): repeat the menu 1.Insert 2.Display 3.Search 4.Delete 5.Exit.`, `WHAT IS USED
+Hashing with separate chaining. The hash table is an array of pointers and every pointer is the start of a linked list. A struct node (data, next) is used for the list nodes, as in the original program.
 
-  var pre = document.createElement('pre'); pre.textContent = it.code;
+FUNCTIONS
+insert()  - adds the key to the end of the chain at index = key % 10.
+search()  - looks only in the one chain where the key must be.
+del()     - removes a key from its chain and joins the neighbours.
+display() - shows each index with all the values stored there.
 
-  view.onclick = function(){
-    var open = card.classList.toggle('open');
-    view.textContent = open ? 'Hide code' : 'View code';
-  };
-  copy.onclick = function(){ copyText(it.code, copy); };
-  dl.onclick = function(){ download(it.file + '.txt', it.code); };
+LOGIC
+Two different keys can give the same index, for example 15 and 25 both go to index 5. This is called a collision. In chaining both are stored in the list of index 5, so nothing is lost.
+Search and delete need to check only one chain, not the whole table, so hashing is fast.
+The original delete wrote to head[index-1], which is wrong. The prev pointer fixes it: if the first node is deleted, head[index] is changed; otherwise the previous node is linked to the next.`);
 
-  card.appendChild(num); card.appendChild(title); card.appendChild(meta);
-  card.appendChild(btns); card.appendChild(pre);
-  list.appendChild(card);
-});
+add("Practical 11 (second) - Hashing with Linear Probing", "With and without replacement; student roll numbers.", String.raw`#include <iostream>
+using namespace std;
+void insert_keys(int n, bool replacement) {
+  int keys[50], table[50];
+  cout << "Enter " << n << " elements: ";
+  for (int i = 0; i < n; i++) { cin >> keys[i]; table[i] = -1; }
+  for (int i = 0; i < n; i++) {
+    int a = keys[i] % n;                             // home position
+    if (table[a] == -1) { table[a] = keys[i]; continue; }
+    int key = keys[i];
+    if (replacement && table[a] % n != a) {          // old value is not at its own home
+      int old = table[a];
+      table[a] = key;                                // new key takes its home position
+      key = old;                                     // shifted value must be placed again
+    }
+    int c = (a + 1) % n;
+    while (table[c] != -1 && c != a) c = (c + 1) % n;   // linear probing
+    if (table[c] == -1) table[c] = key;
+    else cout << "Table is full\n";
+  }
+  cout << "Hash table:\n";
+  for (int j = 0; j < n; j++) cout << j << " : " << table[j] << endl;
+}
+int main() {
+  int ch, n, again;
+  do {
+    cout << "\n1.Linear probing without replacement\n2.Linear probing with replacement\n"
+         << "3.Roll numbers of students\nEnter choice: ";
+    cin >> ch;
+    cout << "Size of hash table: ";
+    cin >> n;
+    if (ch == 2) insert_keys(n, true);
+    else insert_keys(n, false);                      // choice 1 and 3
+    cout << "\nPress 1 to continue: ";
+    cin >> again;
+  } while (again == 1);
+  return 0;
+}`, `Step 1: Read the table size n. The table has n slots, all set to -1 (empty). Read the n keys.
+Step 2: Home position of a key: a = key % n.
+Step 3: If table[a] is empty (-1), store the key there.
+Step 4 (WITHOUT REPLACEMENT): if the slot is full, check the next slots a+1, a+2 ... (go back to 0 after the last slot)
+        until an empty slot is found, and store the key there. If we return to a, the table is full.
+Step 5 (WITH REPLACEMENT): if the slot a is full, check the key already there.
+        If its own home position is not a (table[a] % n != a), it is a guest that came by probing.
+        Put the new key at a and shift the old key to the next empty slot.
+        If the old key does belong at a, treat it like step 4 and move the new key to the next empty slot.
+Step 6: Print the final table (slot number and value).
+Step 7: main(): 1.Without replacement  2.With replacement  3.Roll numbers of students (same as without replacement).
+        After each run the user may press 1 to continue.`, `WHAT IS USED
+Hashing with linear probing in a plain array. The function insert_keys(n, replacement) is used for all 3 menu options. In the original program the code was copied three times; here a flag (true or false) selects the method.
 
-document.getElementById('search').addEventListener('input', function(e){
-  var q = e.target.value.toLowerCase().trim(), shown = 0;
-  Array.prototype.forEach.call(list.children, function(c){
-    var m = c.dataset.search.indexOf(q) !== -1;
-    c.style.display = m ? '' : 'none';
-    if (m) shown++;
+FUNCTIONS
+insert_keys(n, replacement) - reads the keys, places them in the table and prints it.
+main()                      - the menu, the table size input and the repeat loop.
+
+LOGIC
+Linear probing means: if the place is taken, try the next one, then the next one, and so on. The expression (c + 1) % n makes the search wrap around to 0 after the last slot.
+Without replacement the new key always waits for a free slot even if the key in its home place does not belong there.
+With replacement a key sitting in a slot that is not its home is moved out, because the new key has the right to that slot. This keeps keys near their home positions and makes searching faster.
+Example: n = 5, keys 10, 15, 11, 16. 10 goes to 0. 15 also wants 0, so it goes to 1. 11 wants 1 which holds 15 (a guest). With replacement 11 takes slot 1 and 15 moves to 2.
+Roll numbers of students are stored exactly like normal keys (option 3).`);
+
+const FILES = ["Practical 1-Adhar Management", "Practical 1-Customer Management", "Practical 2(first)", "Practical 2(second)", "Practical 3 Placement (first)", "Practical 3-Placement(second)", "Practical 4", "Practical 5", "Practical 6(first)", "Practical 6(second)", "Practical 7", "Practical 8", "Practical 9 Deque Array Implementation", "Practical 9 Linked List Implementation", "Practical 10", "Practical 11-Chaining using array", "Practical 11-Linear Probing"];
+const grid = document.getElementById('grid');
+const search = document.getElementById('search');
+const full = p => p.code + "\n\n/*\nALGORITHM:\n" + p.algo + "\n\nEXPLANATION:\n" + p.expl + "\n*/\n";
+
+function flash(btn, text) {
+  const old = btn.textContent;
+  btn.textContent = text;
+  setTimeout(() => { btn.textContent = old; }, 1400);
+}
+async function copyText(t, btn) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e2) {}
+    ta.remove();
+  }
+  flash(btn, 'Copied!');
+}
+function download(name, t) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([t], {type: 'text/plain'}));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function render() {
+  const q = search.value.trim().toLowerCase();
+  grid.innerHTML = '';
+  P.forEach((p, i) => {
+    if (q && !(p.title + ' ' + p.desc).toLowerCase().includes(q)) return;
+    const c = document.createElement('div');
+    c.className = 'card';
+    const [num, rest] = p.title.split(' - ');
+    c.innerHTML = '<div class="no"></div><h2></h2><p></p><div class="btns"><button class="p v">View code</button><button class="c">Copy</button><button class="d">Download .txt</button></div><pre></pre>';
+    c.querySelector('.no').textContent = num;
+    c.querySelector('h2').textContent = rest;
+    c.querySelector('p').textContent = p.desc;
+    const pre = c.querySelector('pre');
+    pre.textContent = full(p);
+    const v = c.querySelector('.v');
+    v.onclick = () => { pre.classList.toggle('open'); v.textContent = pre.classList.contains('open') ? 'Hide code' : 'View code'; };
+    c.querySelector('.c').onclick = e => copyText(full(p), e.target);
+    c.querySelector('.d').onclick = () => download(FILES[i] + '.txt', full(p));
+    grid.appendChild(c);
   });
-  document.getElementById('empty').style.display = shown ? 'none' : 'block';
-});
+}
+search.addEventListener('input', render);
+render();
 </script>
 </body>
 </html>
